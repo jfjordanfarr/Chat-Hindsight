@@ -1,2 +1,17 @@
 [Tt]mp/
 [Tt]emp/
+node_modules/
+dist/
+build/
+coverage/
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+.env*
+.chat-hindsight/
+AI-Agent-Workspace/tmp/
+AI-Agent-Workspace/ChatHistory/derived/
+.DS_Store
+Thumbs.db

@@ -7,9 +7,9 @@
 
 **Purpose**: Establish the monorepo scaffolding, tooling, and developer configuration required by all later phases.
 
-- [ ] T001 Define npm workspaces, scripts (`dev:cli`, `dev:ext`, `test:*`) and engines in `package.json`.
-- [ ] T002 [P] Configure shared TypeScript + testing tooling by creating `tsconfig.base.json` and `vitest.config.ts` aligned with Node 20 ES2022 targets.
-- [ ] T003 [P] Seed developer presets by adding `.vscode/extensions.json` and `templates/chat-hindsight.config.jsonc` so quickstart instructions map to real files.
+- [X] T001 Define npm workspaces, scripts (`dev:cli`, `dev:ext`, `test:*`) and engines in `package.json`.
+- [X] T002 [P] Configure shared TypeScript + testing tooling by creating `tsconfig.base.json` and `vitest.config.ts` aligned with Node 20 ES2022 targets.
+- [X] T003 [P] Seed developer presets by adding `.vscode/extensions.json` and `templates/chat-hindsight.config.jsonc` so quickstart instructions map to real files.
 
 ---
 
@@ -17,12 +17,12 @@
 
 **Purpose**: Core infrastructure that MUST exist before any user story work (ingestion, persistence, or services) can begin.
 
-- [ ] T004 Implement configuration loader + validator in `packages/core/src/config/workspaceConfig.ts` (JSONC + env overrides).
-- [ ] T005 [P] Implement Copilot cache discovery + workspaceStorage hash resolver in `packages/core/src/copilot/workspaceStorageResolver.ts` (auto-detect + override support).
-- [ ] T006 Create the initial SQLite migration in `packages/core/src/persistence/migrations/001_init.ts` covering all tables from data-model.md (sessions, prompt_turns, request_metrics, narrative_windows, view_definitions, view_runs, insights, schema_snapshots, llm_invocations).
-- [ ] T007 [P] Add `packages/core/src/persistence/database.ts` plus repository helpers (`repositories/sessionRepository.ts`, `repositories/viewRepository.ts`) with WAL connections and checksum guards.
-- [ ] T008 [P] Build `packages/core/src/ingest/fileMirror.ts` to copy `chatSessions/*.json` into `AI-Agent-Workspace/ChatHistory/` with deterministic naming.
-- [ ] T009 Stand up the local HTTP host in `packages/core/src/server/httpServer.ts` exposing health probes and wiring for future `/v1/*` routes.
+- [X] T004 Implement configuration loader + validator in `packages/core/src/config/workspaceConfig.ts` (JSONC + env overrides).
+- [X] T005 [P] Implement Copilot cache discovery + workspaceStorage hash resolver in `packages/core/src/copilot/workspaceStorageResolver.ts` (auto-detect + override support).
+- [X] T006 Create the initial SQLite migration in `packages/core/src/persistence/migrations/001_init.ts` covering all tables from data-model.md (sessions, prompt_turns, request_metrics, narrative_windows, view_definitions, view_runs, insights, schema_snapshots, llm_invocations).
+- [X] T007 [P] Add `packages/core/src/persistence/database.ts` plus repository helpers (`repositories/sessionRepository.ts`, `repositories/viewRepository.ts`) with WAL connections and checksum guards.
+- [X] T008 [P] Build `packages/core/src/ingest/fileMirror.ts` to copy `chatSessions/*.json` into `AI-Agent-Workspace/ChatHistory/` with deterministic naming.
+- [X] T009 Stand up the local HTTP host in `packages/core/src/server/httpServer.ts` exposing health probes and wiring for future `/v1/*` routes.
 
 **Checkpoint**: Foundation ready—CLI, extension, and schema work can now depend on stable config + persistence APIs.
 
@@ -36,13 +36,13 @@
 
 ### Tests for User Story 1
 
-- [ ] T010 [P] [US1] Create fixture-driven integration test `tests/integration/ingest/copilot-session-ingest.spec.ts` exercising multi-session ingestion + resume offsets.
+- [X] T010 [P] [US1] Create fixture-driven integration test `tests/integration/ingest/copilot-session-ingest.spec.ts` exercising multi-session ingestion + resume offsets.
 
 ### Implementation for User Story 1
 
-- [ ] T011 [P] [US1] Implement Copilot JSON parser + zod validators in `packages/core/src/ingest/copilotSessionParser.ts` (supports version 3 schema).
-- [ ] T012 [P] [US1] Build sliding-window planner + narrative modeler in `packages/core/src/summary/windowPlanner.ts` (configurable before/after spans).
-- [ ] T013 [US1] Implement deterministic artifact writer in `packages/core/src/summary/narrativeWriter.ts` to emit `*.SUMMARY.md` plus metadata footers.
+- [X] T011 [P] [US1] Implement Copilot JSON parser + zod validators in `packages/core/src/ingest/copilotSessionParser.ts` (supports version 3 schema).
+- [X] T012 [P] [US1] Build sliding-window planner + narrative modeler in `packages/core/src/summary/windowPlanner.ts` (configurable before/after spans).
+- [X] T013 [US1] Implement deterministic artifact writer in `packages/core/src/summary/narrativeWriter.ts` to emit `*.SUMMARY.md` plus metadata footers.
 - [ ] T014 [US1] Add CLI watcher command in `packages/cli/src/commands/ingestWatch.ts` (chokidar + resume offsets + logging hooks).
 - [ ] T015 [US1] Implement VS Code watcher controller in `packages/vscode-extension/src/watcher/ingestController.ts` that mirrors the CLI behavior and streams status to the UI.
 - [ ] T016 [US1] Expose `/v1/sessions` and `/v1/sessions/{sessionId}/windows` routes in `packages/core/src/server/routes/sessionsRoutes.ts` backing the OpenAPI contract.

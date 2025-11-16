@@ -94,3 +94,10 @@ _All questions originate from the `/speckit.plan` Phase 0 checklist. Each entry 
 - **Alternatives Considered**:
   - *Aggregate only at session level*: loses the per-request resolution needed for proactive diagnostics.
   - *Store entire response arrays in SQLite blobs without metrics*: pushes pattern detection to runtime and slows alerting.
+
+## 13. npm Workspace Compatibility (Node 22.14.0)
+- **Decision**: Avoid the `"workspace:*"` protocol inside workspace package manifests and instead pin intra-repo dependencies to the matching placeholder version (`"0.0.0"`). Rely on npm’s default `link-workspace-packages` behavior to symlink those dependencies during installs, then publish real semver versions later.
+- **Rationale**: npm 11.4.2 + Node 22.14.0 errors with `EUNSUPPORTEDPROTOCOL` when a workspace package declares `"workspace:*"` in its own `dependencies`. Switching the spec to an explicit version allowed `npm install` to generate `package-lock.json` without downgrading Node or npm, aligning with the constitution’s preference for local determinism.
+- **Alternatives Considered**:
+  - *Downgrade npm/Node*: temporarily viable but brittle; we would need to juggle toolchains between repos.
+  - *Use `file:../core` specifiers*: would require cleanup before publishing and obscures intent compared to matching version placeholders.

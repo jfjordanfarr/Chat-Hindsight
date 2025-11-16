@@ -1,0 +1,22 @@
+{
+  "name": "@chat-hindsight/cli",
+  "version": "0.0.0",
+  "description": "Command-line interface for the Chat Hindsight narrative platform.",
+  "type": "module",
+  "bin": {
+    "chat-hindsight": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "dependencies": {
+    "@chat-hindsight/core": "0.0.0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@chat-hindsight/core",
+  "version": "0.0.0",
+  "description": "Shared ingestion, persistence, and summarization services for Chat Hindsight.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.1.1",
+    "fastify": "^4.28.1",
+    "jsonc-parser": "^3.2.1",
+    "zod": "^3.23.8"
+  }
+}

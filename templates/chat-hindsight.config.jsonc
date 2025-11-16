@@ -1,0 +1,87 @@
+// Sample configuration for Chat Hindsight. Copy this file to
+// `chat-hindsight.config.jsonc` in the workspace root and adjust values as needed.
+{
+  "workspaceId": "chat-hindsight-dev",
+  "cache": {
+    // Auto-detect the Code workspaceStorage hash; override when running against a snapshot.
+    "autoDiscover": true,
+    "overridePath": "",
+    // Optional fixed workspaceStorage hash (e.g., 3984c45b7b74260887e4410cee80dfeb)
+    "workspaceStorageHash": "",
+    "pollIntervalMs": 1500
+  },
+  "watcher": {
+    "maxConcurrentSessions": 3,
+    "debounceMs": 750,
+    "retryBackoffMs": 2000
+  },
+  "artifactNaming": {
+    "sessionSummaryPattern": "YYYY-MM-DDTHHMMSSZ.SUMMARY.md",
+    "dayNarrativePattern": "YYYY-MM-DD.NARRATIVE.md"
+  },
+  "persistence": {
+    "mirror": {
+      "enabled": true,
+      "destination": "AI-Agent-Workspace/ChatHistory/raw",
+      "trackInGit": false
+    },
+    "sessionSummaries": {
+      "enabled": true,
+      "destination": "AI-Agent-Workspace/ChatHistory/derived/summaries",
+      "trackInGit": false
+    },
+    "dayNarratives": {
+      "enabled": true,
+      "destination": "AI-Agent-Workspace/ChatHistory/derived/narratives",
+      "trackInGit": false
+    },
+    "views": {
+      "enabled": true,
+      "destination": "AI-Agent-Workspace/ChatHistory/derived/views",
+      "trackInGit": false
+    },
+    "insights": {
+      "enabled": true,
+      "destination": "AI-Agent-Workspace/ChatHistory/derived/insights",
+      "trackInGit": false
+    }
+  },
+  "llm": {
+    "adapter": "vscode-provider", // or "ollama"
+    "provider": "copilot",
+    "model": "default",
+    "temperature": 0.2
+  },
+  "insights": {
+    "repeatedFailure": {
+      "occurrences": 3,
+      "windowSessions": 2
+    }
+  },
+  "views": [
+    {
+      "id": "instructions",
+      "focus": "instructions",
+      "windowRadius": 1,
+      "outputFormat": "markdown",
+      "destination": "AI-Agent-Workspace/ChatHistory/derived/views/instructions",
+      "persist": true
+    },
+    {
+      "id": "alerts",
+      "focus": "alerts",
+      "windowRadius": 0,
+      "outputFormat": "markdown",
+      "destination": "AI-Agent-Workspace/ChatHistory/derived/views/alerts",
+      "persist": true
+    },
+    {
+      "id": "chronology",
+      "focus": "chronology",
+      "windowRadius": 2,
+      "outputFormat": "markdown",
+      "destination": "AI-Agent-Workspace/ChatHistory/derived/views/chronology",
+      "persist": true
+    }
+  ]
+}

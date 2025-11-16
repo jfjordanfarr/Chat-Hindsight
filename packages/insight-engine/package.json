@@ -1,0 +1,19 @@
+{
+  "name": "@chat-hindsight/insight-engine",
+  "version": "0.0.0",
+  "description": "Pattern detectors and proactive insight services for Chat Hindsight.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "dependencies": {
+    "@chat-hindsight/core": "0.0.0"
+  }
+}

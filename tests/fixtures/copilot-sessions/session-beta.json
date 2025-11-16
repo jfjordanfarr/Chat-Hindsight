@@ -1,0 +1,44 @@
+{
+  "version": 3,
+  "responderUsername": "GitHub Copilot",
+  "responderAvatarIconUri": "copilot://persona/github",
+  "initialLocation": "terminal",
+  "requests": [
+    {
+      "id": "request_beta_1",
+      "timestamp": "2025-11-16T18:10:00.000Z",
+      "message": {
+        "role": "user",
+        "parts": [
+          {
+            "kind": "text",
+            "text": "Summarize the repo instructions."
+          }
+        ]
+      },
+      "variableData": {
+        "variables": [
+          {
+            "kind": "directory",
+            "value": ".github/instructions"
+          }
+        ]
+      },
+      "response": [
+        {
+          "kind": "thinking",
+          "message": "Scanning instructions"
+        },
+        {
+          "kind": "text",
+          "message": "Follow Code Like Clay and keep history auditable."
+        }
+      ],
+      "todoSnapshots": []
+    }
+  ],
+  "sessionId": "session-beta",
+  "creationDate": 1731781800000,
+  "lastMessageDate": 1731781800000,
+  "customTitle": "Beta Session"
+}

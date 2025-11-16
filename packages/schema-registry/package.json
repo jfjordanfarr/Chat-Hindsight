@@ -1,0 +1,16 @@
+{
+  "name": "@chat-hindsight/schema-registry",
+  "version": "0.0.0",
+  "description": "Schema discovery utilities for GitHub Copilot chat artifacts.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist",
+    "watch": "tsc -p tsconfig.json --watch"
+  }
+}

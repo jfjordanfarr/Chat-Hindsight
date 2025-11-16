@@ -1,0 +1,19 @@
+{
+  "name": "@chat-hindsight/vscode-extension",
+  "version": "0.0.0",
+  "description": "VS Code extension shell for Chat Hindsight tooling.",
+  "type": "module",
+  "main": "dist/extension.js",
+  "types": "dist/extension.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "dependencies": {
+    "@chat-hindsight/core": "0.0.0"
+  }
+}

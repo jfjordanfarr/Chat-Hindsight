@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+    "composite": true,
+    "newLine": "lf",
+    "baseUrl": ".",
+    "paths": {
+      "@chat-hindsight/core/*": ["packages/core/src/*"],
+      "@chat-hindsight/cli/*": ["packages/cli/src/*"],
+      "@chat-hindsight/vscode-extension/*": ["packages/vscode-extension/src/*"],
+      "@chat-hindsight/insight-engine/*": ["packages/insight-engine/src/*"],
+      "@chat-hindsight/schema-registry/*": ["packages/schema-registry/src/*"]
+    },
+    "types": ["node"]
+  },
+  "include": [
+    "packages/**/*/src",
+    "tests/**/*.ts",
+    "AI-Agent-Workspace/scripts/**/*.ts"
+  ],
+  "exclude": ["node_modules", "packages/**/dist"]
+}

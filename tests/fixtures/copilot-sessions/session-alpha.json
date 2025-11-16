@@ -1,0 +1,85 @@
+{
+  "version": 3,
+  "responderUsername": "GitHub Copilot",
+  "responderAvatarIconUri": "copilot://persona/github",
+  "initialLocation": "panel",
+  "requests": [
+    {
+      "id": "request_alpha_1",
+      "timestamp": "2025-11-16T15:01:00.000Z",
+      "message": {
+        "role": "user",
+        "parts": [
+          {
+            "kind": "text",
+            "text": "Create a hello world function in TypeScript."
+          }
+        ]
+      },
+      "variableData": {
+        "variables": [
+          {
+            "kind": "file",
+            "value": "src/index.ts"
+          }
+        ]
+      },
+      "response": [
+        {
+          "kind": "thinking",
+          "message": "Considering request"
+        },
+        {
+          "kind": "text",
+          "message": "You can export a hello world helper."
+        }
+      ],
+      "todoSnapshots": [
+        {
+          "id": "todo_alpha",
+          "title": "Add hello world"
+        }
+      ]
+    },
+    {
+      "id": "request_alpha_2",
+      "timestamp": "2025-11-16T15:02:30.000Z",
+      "message": {
+        "role": "user",
+        "parts": [
+          {
+            "kind": "text",
+            "text": "Show me how to call that helper."
+          }
+        ]
+      },
+      "variableData": {
+        "variables": [
+          {
+            "kind": "promptText",
+            "value": "main.ts"
+          }
+        ]
+      },
+      "response": [
+        {
+          "kind": "thinking",
+          "message": "Gathering context"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "textEdit"
+        },
+        {
+          "kind": "text",
+          "message": "Call helloWorld() inside your bootstrap."
+        }
+      ],
+      "todoSnapshots": []
+    }
+  ],
+  "sessionId": "session-alpha",
+  "creationDate": 1731778860000,
+  "lastMessageDate": 1731778950000,
+  "customTitle": "Alpha Session"
+}
