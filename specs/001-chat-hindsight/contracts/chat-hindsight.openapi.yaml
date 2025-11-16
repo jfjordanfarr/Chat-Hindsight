@@ -1,0 +1,585 @@
+openapi: 3.1.0
+info:
+  title: Chat Hindsight Local Service API
+  version: 0.1.0
+  description: >-
+    Local-only HTTP interface that powers both the CLI and VS Code extension.
+    All requests are scoped to the current workspace and execute on the same
+    host. No authentication tokens leave the machine.
+servers:
+  - url: http://127.0.0.1:6399
+    description: Workspace-scoped service started by the CLI or VS Code extension
+paths:
+  /v1/sessions:
+    get:
+      summary: List Copilot chat sessions detected for the active workspace
+      parameters:
+        - in: query
+          name: status
+          schema:
+            $ref: '#/components/schemas/SessionStatus'
+          description: Optional status filter
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 50
+        - in: query
+          name: cursor
+          schema:
+            type: string
+          description: Opaque cursor for paging
+      responses:
+        '200':
+          description: Sessions returned
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Session'
+                  nextCursor:
+                    type: string
+                    nullable: true
+    post:
+      summary: Manually register an external Copilot session (advanced)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [path]
+              properties:
+                path:
+                  type: string
+                  description: Absolute path to the JSON session file
+                workspaceId:
+                  type: string
+                  description: Optional override when multiple workspaces share a cache
+      responses:
+        '202':
+          description: Session enqueued for ingestion
+  /v1/sessions/{sessionId}:
+    get:
+      summary: Fetch metadata for a specific session
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+      responses:
+        '200':
+          description: Session info
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '404':
+          description: Session not found
+  /v1/sessions/{sessionId}/ingest:
+    post:
+      summary: Force re-ingestion of a session from a specific offset
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                offset:
+                  type: integer
+                  minimum: 0
+                  description: Optional byte offset override
+      responses:
+        '202':
+          description: Ingestion scheduled
+  /v1/sessions/{sessionId}/windows:
+    get:
+      summary: Retrieve narrative slices/windows for a session
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+        - in: query
+          name: viewId
+          schema:
+            type: string
+          description: Optional filter for a specific materialized view definition
+      responses:
+        '200':
+          description: Windows returned
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/NarrativeWindow'
+  /v1/sessions/{sessionId}/requests:
+    get:
+      summary: List request-level metrics captured during ingestion
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+        - in: query
+          name: requestId
+          schema:
+            type: string
+          description: Optional filter for a specific Copilot request identifier
+      responses:
+        '200':
+          description: Request metrics returned
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/RequestMetric'
+  /v1/views:
+    get:
+      summary: List configured materialized view definitions
+      responses:
+        '200':
+          description: View definitions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ViewDefinition'
+    post:
+      summary: Upsert a materialized view definition
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ViewDefinition'
+      responses:
+        '200':
+          description: Created/updated definition
+  /v1/views/{viewId}/materialize:
+    post:
+      summary: Trigger a materialized view run over a range of sessions or dates
+      parameters:
+        - $ref: '#/components/parameters/ViewId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sessionIds:
+                  type: array
+                  items:
+                    type: string
+                dateRange:
+                  type: object
+                  properties:
+                    start:
+                      type: string
+                      format: date
+                    end:
+                      type: string
+                      format: date
+                force:
+                  type: boolean
+                  default: false
+      responses:
+        '202':
+          description: Materialization job accepted
+  /v1/insights:
+    get:
+      summary: List insight signals (repeated failures, unresolved clarifications, etc.)
+      parameters:
+        - in: query
+          name: state
+          schema:
+            $ref: '#/components/schemas/InsightState'
+      responses:
+        '200':
+          description: Insight list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Insight'
+  /v1/insights/{insightId}/acknowledge:
+    post:
+      summary: Transition an insight to acknowledged or resolved state
+      parameters:
+        - $ref: '#/components/parameters/InsightId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [state]
+              properties:
+                state:
+                  $ref: '#/components/schemas/InsightState'
+                note:
+                  type: string
+                  maxLength: 2000
+      responses:
+        '200':
+          description: Insight updated
+  /v1/schema-snapshots:
+    get:
+      summary: List detected Copilot schema versions
+      responses:
+        '200':
+          description: Schema snapshot list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SchemaSnapshot'
+  /v1/schema-snapshots/{version}:
+    get:
+      summary: Fetch a specific schema snapshot and diff metadata
+      parameters:
+        - $ref: '#/components/parameters/SchemaVersion'
+      responses:
+        '200':
+          description: Schema snapshot details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SchemaSnapshot'
+        '404':
+          description: Schema version not found
+components:
+  parameters:
+    SessionId:
+      in: path
+      name: sessionId
+      required: true
+      schema:
+        type: string
+      description: Deterministic session identifier (UUIDv5)
+    ViewId:
+      in: path
+      name: viewId
+      required: true
+      schema:
+        type: string
+      description: Deterministic view identifier
+    InsightId:
+      in: path
+      name: insightId
+      required: true
+      schema:
+        type: string
+      description: Deterministic insight identifier
+    SchemaVersion:
+      in: path
+      name: version
+      required: true
+      schema:
+        type: string
+      description: Semantic version of the Copilot schema snapshot
+  schemas:
+    SessionStatus:
+      type: string
+      enum: [pending, ingesting, summarized, error]
+    Session:
+      type: object
+      required:
+        - id
+        - workspaceId
+        - workspaceStorageHash
+        - sourceSessionId
+        - path
+        - schemaVersion
+        - status
+        - lastProcessedOffset
+        - creationDate
+        - lastMessageDate
+        - requestCount
+        - responseKindCounts
+        - todoSnapshotCount
+        - responder
+        - initialLocation
+        - updatedAt
+      properties:
+        id:
+          type: string
+        workspaceId:
+          type: string
+        workspaceStorageHash:
+          type: string
+          description: VS Code workspaceStorage hash that yielded the session
+        sourceSessionId:
+          type: string
+          description: Copilot-provided GUID (`chatSessions/*.json` filename)
+        path:
+          type: string
+        schemaVersion:
+          type: string
+          example: '3.0'
+        status:
+          $ref: '#/components/schemas/SessionStatus'
+        lastProcessedOffset:
+          type: integer
+          minimum: 0
+        checksum:
+          type: string
+          description: SHA-256 of the last processed byte range
+        responder:
+          type: string
+          description: Display name for the Copilot persona (e.g., "GitHub Copilot")
+        initialLocation:
+          type: string
+          description: UI entry point (`panel`,`editor`, etc.)
+        sessionTitle:
+          type: string
+          description: Custom title from Copilot if present
+        updatedAt:
+          type: string
+          format: date-time
+        pendingWindows:
+          type: integer
+          minimum: 0
+        creationDate:
+          type: string
+          format: date-time
+          description: Copilot `creationDate` converted from epoch ms
+        lastMessageDate:
+          type: string
+          format: date-time
+        requestCount:
+          type: integer
+          minimum: 0
+        responseKindCounts:
+          type: object
+          additionalProperties:
+            type: integer
+            minimum: 0
+          description: Aggregated counts per `response.kind` across the session
+        todoSnapshotCount:
+          type: integer
+          minimum: 0
+        toolNames:
+          type: array
+          items:
+            type: string
+          description: Unique tool identifiers observed in `prepareToolInvocation`
+        isImported:
+          type: boolean
+          default: false
+    NarrativeWindow:
+      type: object
+      required:
+        - id
+        - sessionId
+        - windowStart
+        - windowEnd
+        - summary
+        - quotes
+        - checksum
+      properties:
+        id:
+          type: string
+        sessionId:
+          type: string
+        viewId:
+          type: string
+        windowStart:
+          type: integer
+        windowEnd:
+          type: integer
+        summary:
+          type: string
+        quotes:
+          type: array
+          items:
+            type: object
+            required: [role, text, lineRange]
+            properties:
+              role:
+                type: string
+                enum: [user, copilot, tool]
+              text:
+                type: string
+              lineRange:
+                type: array
+                items:
+                  type: integer
+                minItems: 2
+                maxItems: 2
+        checksum:
+          type: string
+        artifactPath:
+          type: string
+          description: Relative path to the deterministic Markdown/JSON artifact
+    ViewDefinition:
+      type: object
+      required:
+        - id
+        - name
+        - windowRadius
+        - outputFormat
+        - destination
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        windowRadius:
+          type: integer
+          minimum: 0
+          maximum: 5
+        focus:
+          type: string
+          enum: [instructions, alerts, chronology, research]
+        outputFormat:
+          type: string
+          enum: [markdown, json]
+        destination:
+          type: string
+          description: Absolute or workspace-relative path
+        persist:
+          type: boolean
+          default: true
+        redactRules:
+          type: array
+          items:
+            type: string
+            description: Glob or JSONPath selectors to omit from output
+    InsightState:
+      type: string
+      enum: [new, acknowledged, resolved]
+    Insight:
+      type: object
+      required:
+        - id
+        - type
+        - state
+        - severity
+        - signature
+        - evidence
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [repeated-command-failure, missing-clarification, schema-regression, custom]
+        state:
+          $ref: '#/components/schemas/InsightState'
+        severity:
+          type: string
+          enum: [info, warning, error]
+        signature:
+          type: string
+          description: Stable hash of the triggering pattern
+        evidence:
+          type: array
+          items:
+            type: object
+            required: [sessionId, windowId]
+            properties:
+              sessionId:
+                type: string
+              windowId:
+                type: string
+              summaryExcerpt:
+                type: string
+        recommendations:
+          type: array
+          items:
+            type: string
+        lastTriggeredAt:
+          type: string
+          format: date-time
+    RequestMetric:
+      type: object
+      required:
+        - id
+        - sessionId
+        - requestId
+        - turnIndex
+        - responseKindCounts
+        - messagePartKinds
+        - messagePartKeys
+        - createdAt
+      properties:
+        id:
+          type: string
+        sessionId:
+          type: string
+        requestId:
+          type: string
+          description: Copilot-generated identifier (`request_xxx`)
+        turnIndex:
+          type: integer
+        responseKindCounts:
+          type: object
+          additionalProperties:
+            type: integer
+        messagePartKinds:
+          type: array
+          items:
+            type: string
+        messagePartKeys:
+          type: array
+          items:
+            type: string
+        variableKinds:
+          type: array
+          items:
+            type: string
+        toolNames:
+          type: array
+          items:
+            type: string
+        firstResponseKeys:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+        todoSnapshotCount:
+          type: integer
+          minimum: 0
+        createdAt:
+          type: string
+          format: date-time
+    SchemaSnapshot:
+      type: object
+      required:
+        - version
+        - detectedAt
+        - fields
+      properties:
+        version:
+          type: string
+          description: Semantic version derived from schema diffing
+        detectedAt:
+          type: string
+          format: date-time
+        fields:
+          type: object
+          description: Canonical list of field names/types observed
+        diffFrom:
+          type: string
+          nullable: true
+          description: Prior version used for comparison
+        breakingChanges:
+          type: array
+          items:
+            type: string
+          description: Summary of removed or changed fields
