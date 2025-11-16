@@ -43,9 +43,9 @@
 - [X] T011 [P] [US1] Implement Copilot JSON parser + zod validators in `packages/core/src/ingest/copilotSessionParser.ts` (supports version 3 schema).
 - [X] T012 [P] [US1] Build sliding-window planner + narrative modeler in `packages/core/src/summary/windowPlanner.ts` (configurable before/after spans).
 - [X] T013 [US1] Implement deterministic artifact writer in `packages/core/src/summary/narrativeWriter.ts` to emit `*.SUMMARY.md` plus metadata footers.
-- [ ] T014 [US1] Add CLI watcher command in `packages/cli/src/commands/ingestWatch.ts` (chokidar + resume offsets + logging hooks).
-- [ ] T015 [US1] Implement VS Code watcher controller in `packages/vscode-extension/src/watcher/ingestController.ts` that mirrors the CLI behavior and streams status to the UI.
-- [ ] T016 [US1] Expose `/v1/sessions` and `/v1/sessions/{sessionId}/windows` routes in `packages/core/src/server/routes/sessionsRoutes.ts` backing the OpenAPI contract.
+- [X] T014 [US1] Add CLI watcher command in `packages/cli/src/commands/ingestWatch.ts` (chokidar + resume offsets + logging hooks).
+- [X] T015 [US1] Implement VS Code watcher controller in `packages/vscode-extension/src/watcher/ingestController.ts` that mirrors the CLI behavior and streams status to the UI.
+- [X] T016 [US1] Expose `/v1/sessions` and `/v1/sessions/{sessionId}/windows` routes in `packages/core/src/server/routes/sessionsRoutes.ts` backing the OpenAPI contract.
 
 **Checkpoint**: Narrative automation works end-to-end (CLI + extension) and produces deterministic summaries per session.
 

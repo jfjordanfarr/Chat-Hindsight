@@ -8,3 +8,5 @@ export * from './ingest/copilotSessionParser.js';
 export * from './ingest/sessionIngestor.js';
 export * from './summary/windowPlanner.js';
 export * from './summary/narrativeWriter.js';
+export * from './watchers/ingestWatcher.js';
+export * from './server/routes/sessionsRoutes.js';

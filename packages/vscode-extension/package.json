@@ -15,5 +15,8 @@
   },
   "dependencies": {
     "@chat-hindsight/core": "0.0.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.95.0"
   }
 }
