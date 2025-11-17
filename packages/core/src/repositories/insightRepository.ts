@@ -29,6 +29,7 @@ export class InsightRepository {
   private readonly upsertStmt;
   private readonly listStmt;
   private readonly getStmt;
+  private readonly getByIdStmt;
   private readonly updateStateStmt;
 
   constructor(private readonly db: Database.Database) {
@@ -77,6 +78,8 @@ export class InsightRepository {
       'SELECT * FROM insights WHERE workspace_id = ? AND type = ? AND signature = ? LIMIT 1'
     );
 
+    this.getByIdStmt = db.prepare('SELECT * FROM insights WHERE id = ? LIMIT 1');
+
     this.updateStateStmt = db.prepare(`
       UPDATE insights
       SET state = @state,
@@ -98,6 +101,11 @@ export class InsightRepository {
 
   getBySignature(workspaceId: string, type: string, signature: string): InsightRecord | undefined {
     const row = this.getStmt.get(workspaceId, type, signature) as InsightRow | undefined;
+    return row ? deserialize(row) : undefined;
+  }
+
+  getById(id: string): InsightRecord | undefined {
+    const row = this.getByIdStmt.get(id) as InsightRow | undefined;
     return row ? deserialize(row) : undefined;
   }
 

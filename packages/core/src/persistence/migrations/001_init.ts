@@ -62,6 +62,7 @@ CREATE TABLE IF NOT EXISTS request_metrics (
   variable_kinds TEXT,
   tool_names TEXT,
   todo_snapshot_count INTEGER NOT NULL DEFAULT 0,
+  command_lines TEXT NOT NULL DEFAULT '[]',
   created_at INTEGER NOT NULL,
   UNIQUE(session_id, request_id)
 );
@@ -152,5 +153,15 @@ export const migration001: Migration = {
   up: (db: Database.Database) => {
     db.exec('PRAGMA foreign_keys = ON;');
     db.exec(SQL);
+    ensureColumn(db, 'request_metrics', 'command_lines', "TEXT NOT NULL DEFAULT '[]'");
   },
 };
+
+function ensureColumn(db: Database.Database, table: string, column: string, definition: string) {
+  const infoStmt = db.prepare(`PRAGMA table_info(${table})`);
+  const columns = infoStmt.all() as Array<{ name: string }>;
+  const exists = columns.some((col) => col.name === column);
+  if (!exists) {
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+  }
+}

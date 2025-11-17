@@ -1,0 +1,69 @@
+{
+  "version": 3,
+  "responderUsername": "GitHub Copilot",
+  "initialLocation": "terminal",
+  "requests": [
+    {
+      "id": "request_cd_prefix",
+      "timestamp": "2025-11-16T20:00:00.000Z",
+      "message": {
+        "role": "user",
+        "parts": [
+          {
+            "kind": "text",
+            "text": "Inspect repo state and rerun build."
+          }
+        ]
+      },
+      "response": [
+        {
+          "kind": "thinking",
+          "message": "Preparing commands"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolName": "terminalCommand",
+          "invocationMessage": "git status -sb",
+          "isComplete": true,
+          "isConfirmed": true,
+          "toolSpecificData": {
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; git status -sb"
+            },
+            "exitCode": 0
+          }
+        },
+        {
+          "kind": "thinking",
+          "message": "Assessing git output"
+        },
+        {
+          "kind": "thinking",
+          "message": "Assessing git output"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolName": "terminalCommand",
+          "invocationMessage": "npm run build",
+          "isComplete": true,
+          "isConfirmed": true,
+          "toolSpecificData": {
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight && npm run build"
+            },
+            "exitCode": 0
+          }
+        },
+        {
+          "kind": "text",
+          "message": "Ran terminal commands with cd prefixes."
+        }
+      ],
+      "todoSnapshots": []
+    }
+  ],
+  "sessionId": "session-replay-cd-prefix",
+  "creationDate": 1731787200000,
+  "lastMessageDate": 1731787260000,
+  "customTitle": "CD prefix replay"
+}

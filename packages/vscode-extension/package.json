@@ -2,9 +2,26 @@
   "name": "@chat-hindsight/vscode-extension",
   "version": "0.0.0",
   "description": "VS Code extension shell for Chat Hindsight tooling.",
+  "publisher": "chat-hindsight",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
   "type": "module",
   "main": "dist/extension.js",
   "types": "dist/extension.d.ts",
+  "activationEvents": [
+    "workspaceContains:chat-hindsight.config.jsonc",
+    "onCommand:chat-hindsight.materializeView"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "chat-hindsight.materializeView",
+        "title": "Chat Hindsight: Materialize View",
+        "category": "Chat Hindsight"
+      }
+    ]
+  },
   "files": [
     "dist"
   ],

@@ -20,6 +20,7 @@ export interface ParsedRequestMetric {
   variableKinds: string[];
   toolNames: string[];
   todoSnapshotCount: number;
+  commandLines: string[];
 }
 
 export interface ParsedCopilotSession {

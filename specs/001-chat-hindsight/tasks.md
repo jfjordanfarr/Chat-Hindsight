@@ -67,8 +67,8 @@
 - [X] T019 [US2] Implement insight detectors in `packages/insight-engine/src/patterns/repeatedFailureDetector.ts` (signatures, streak tracking, resolution rules).
 - [X] T020 [US2] Implement diagnostics publisher in `packages/vscode-extension/src/insights/diagnosticsProvider.ts` mapping InsightSignals to VS Code problems.
 - [X] T021 [US2] Implement chatParticipant hook in `packages/vscode-extension/src/insights/chatParticipantHook.ts` to inject reminders referencing prior failures.
-- [ ] T022 [US2] Expose `/v1/insights` and `/v1/insights/{insightId}/acknowledge` routes in `packages/core/src/server/routes/insightsRoutes.ts`.
-- [ ] T023 [US2] Add CLI surface in `packages/cli/src/commands/insights.ts` for listing, acknowledging, and resolving InsightSignals.
+- [X] T022 [US2] Expose `/v1/insights` and `/v1/insights/{insightId}/acknowledge` routes in `packages/core/src/server/routes/insightsRoutes.ts`.
+- [X] T023 [US2] Add CLI surface in `packages/cli/src/commands/insights.ts` for listing, acknowledging, and resolving InsightSignals.
 
 **Checkpoint**: Copilot receives proactive alerts before repeating mistakes, and insights are queryable via CLI + API.
 
@@ -82,15 +82,15 @@
 
 ### Tests for User Story 3
 
-- [ ] T024 [P] [US3] Add integration test `tests/integration/views/materialized-views.spec.ts` covering the three reference configurations.
+- [X] T024 [P] [US3] Add integration test `tests/integration/views/materialized-views.spec.ts` covering the three reference configurations.
 
 ### Implementation for User Story 3
 
-- [ ] T025 [P] [US3] Implement view definition store + validation in `packages/core/src/views/viewDefinitionStore.ts` (CRUD + persistence policies).
-- [ ] T026 [US3] Build materializer pipeline in `packages/core/src/views/materializeView.ts` (invokes sliding windows + redaction rules).
-- [ ] T027 [US3] Implement CLI command `packages/cli/src/commands/views.ts` supporting list/create/materialize workflows.
-- [ ] T028 [US3] Add VS Code command `packages/vscode-extension/src/commands/materializeView.ts` (Quick Pick + progress UI).
-- [ ] T029 [US3] Implement `/v1/views` and `/v1/views/{viewId}/materialize` routes in `packages/core/src/server/routes/viewsRoutes.ts`.
+- [X] T025 [P] [US3] Implement view definition store + validation in `packages/core/src/views/viewDefinitionStore.ts` (CRUD + persistence policies).
+- [X] T026 [US3] Build materializer pipeline in `packages/core/src/views/materializeView.ts` (invokes sliding windows + redaction rules).
+- [X] T027 [US3] Implement CLI command `packages/cli/src/commands/views.ts` supporting list/create/materialize workflows.
+- [X] T028 [US3] Add VS Code command `packages/vscode-extension/src/commands/materializeView.ts` (Quick Pick + progress UI).
+- [X] T029 [US3] Implement `/v1/views` and `/v1/views/{viewId}/materialize` routes in `packages/core/src/server/routes/viewsRoutes.ts`.
 
 **Checkpoint**: Multiple view definitions can be configured, materialized, and audited independently.
 

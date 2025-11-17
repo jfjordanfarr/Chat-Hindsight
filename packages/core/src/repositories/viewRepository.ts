@@ -34,6 +34,7 @@ export class ViewRepository {
   private readonly listDefinitionsStmt;
   private readonly getDefinitionStmt;
   private readonly insertRunStmt;
+  private readonly deleteDefinitionStmt;
 
   constructor(private readonly db: Database.Database) {
     this.upsertDefinitionStmt = db.prepare(`
@@ -105,6 +106,8 @@ export class ViewRepository {
         @created_at
       )
     `);
+
+    this.deleteDefinitionStmt = db.prepare('DELETE FROM view_definitions WHERE id = ?');
   }
 
   upsertDefinition(record: ViewDefinitionRecord) {
@@ -123,6 +126,10 @@ export class ViewRepository {
 
   recordRun(run: ViewRunRecord) {
     this.insertRunStmt.run(serializeRun(run));
+  }
+
+  deleteDefinition(id: string) {
+    this.deleteDefinitionStmt.run(id);
   }
 }
 

@@ -8,8 +8,9 @@ import { mirrorCopilotSession } from './fileMirror.js';
 import { planNarrativeWindows, type NarrativeWindowPlan } from '../summary/windowPlanner.js';
 import { writeSessionSummary } from '../summary/narrativeWriter.js';
 import { SessionRepository } from '../repositories/sessionRepository.js';
-import { ViewRepository, type ViewDefinitionRecord } from '../repositories/viewRepository.js';
+import type { ViewDefinitionRecord } from '../repositories/viewRepository.js';
 import { recordRequestMetrics } from '../telemetry/requestMetricsRecorder.js';
+import { ViewDefinitionStore } from '../views/viewDefinitionStore.js';
 
 export interface SessionIngestOptions {
   sessionPath: string;
@@ -36,14 +37,19 @@ export async function ingestCopilotSession(options: SessionIngestOptions): Promi
   );
 
   const sessionRepository = new SessionRepository(db);
-  const viewRepository = new ViewRepository(db);
+  const viewStore = new ViewDefinitionStore({
+    db,
+    workspaceId: config.workspaceId,
+    workspaceRoot,
+    config,
+  });
   const now = Date.now();
   const workspaceSessionId = makeSessionId(config.workspaceId, parsed.sessionId);
   const existingSession = sessionRepository.getById(workspaceSessionId);
   const toolNames = collectToolNames(parsed.metrics);
 
-  const plannedViews = config.views.map((viewConfig) => {
-    const viewRecord = ensureViewDefinition(viewRepository, config.workspaceId, viewConfig);
+  const viewRecords = viewStore.syncFromConfig(config.views);
+  const plannedViews = viewRecords.map((viewRecord) => {
     const plans = planNarrativeWindows(parsed.promptTurns, {
       sessionId: workspaceSessionId,
       viewId: viewRecord.id,
@@ -211,32 +217,6 @@ function insertNarrativeWindows(
       });
     }
   }
-}
-
-function ensureViewDefinition(
-  viewRepository: ViewRepository,
-  workspaceId: string,
-  viewConfig: WorkspaceConfig['views'][number]
-): ViewDefinitionRecord {
-  const now = Date.now();
-  const existing = viewRepository.getDefinition(viewConfig.id);
-  const createdAt = existing?.createdAt ?? now;
-  const record: ViewDefinitionRecord = {
-    id: viewConfig.id,
-    workspaceId,
-    name: viewConfig.id,
-    focus: viewConfig.focus,
-    windowRadius: viewConfig.windowRadius,
-    outputFormat: viewConfig.outputFormat,
-    destination: viewConfig.destination,
-    persist: viewConfig.persist,
-    redactRules: [],
-    createdAt,
-    updatedAt: now,
-  };
-
-  viewRepository.upsertDefinition(record);
-  return record;
 }
 
 function collectToolNames(metrics: ParseSessionResult['metrics']): string[] {

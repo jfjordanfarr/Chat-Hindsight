@@ -13,6 +13,7 @@ export interface RequestMetricRecord {
   toolNames: string[];
   todoSnapshotCount: number;
   createdAt: number;
+  commandLines: string[];
 }
 
 export class RequestMetricsRepository {
@@ -42,6 +43,7 @@ interface RequestMetricRow {
   tool_names: string | null;
   todo_snapshot_count: number;
   created_at: number;
+  command_lines: string | null;
 }
 
 function deserialize(row: RequestMetricRow): RequestMetricRecord {
@@ -58,5 +60,6 @@ function deserialize(row: RequestMetricRow): RequestMetricRecord {
     toolNames: JSON.parse(row.tool_names ?? '[]'),
     todoSnapshotCount: row.todo_snapshot_count,
     createdAt: row.created_at,
+    commandLines: JSON.parse(row.command_lines ?? '[]'),
   } satisfies RequestMetricRecord;
 }

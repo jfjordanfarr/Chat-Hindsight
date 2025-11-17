@@ -12,12 +12,13 @@
   "scripts": {
     "dev:cli": "tsx packages/cli/src/index.ts",
     "dev:ext": "tsx AI-Agent-Workspace/scripts/devExtensionHost.ts",
+    "watch:ingest": "tsx packages/cli/src/index.ts ingest watch",
     "build": "npm run build:packages",
     "build:packages": "npm run build --workspaces --if-present",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:replay": "vitest run tests/replay",
-    "test:extension": "vitest run tests/extension",
+    "test:extension": "tsx packages/vscode-extension/test/runTests.ts",
     "verify:artifacts": "node ./AI-Agent-Workspace/scripts/verifyArtifacts.cjs",
     "clean": "rimraf node_modules packages/**/dist .chat-hindsight"
   },
@@ -27,6 +28,8 @@
   "devDependencies": {
     "@types/node": "^20.11.17",
     "@types/better-sqlite3": "^7.6.9",
+    "@vscode/test-electron": "^2.4.0",
+    "mocha": "^11.0.0",
     "rimraf": "^5.0.5",
     "tsx": "^4.15.2",
     "typescript": "^5.6.3",

@@ -13,5 +13,7 @@ pnpm-debug.log*
 .chat-hindsight/
 AI-Agent-Workspace/tmp/
 AI-Agent-Workspace/ChatHistory/derived/
+AI-Agent-Workspace/ChatHistory/raw/
 .DS_Store
 Thumbs.db
+.vscode-test/
