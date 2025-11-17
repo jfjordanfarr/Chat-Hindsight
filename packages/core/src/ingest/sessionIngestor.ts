@@ -9,6 +9,7 @@ import { planNarrativeWindows, type NarrativeWindowPlan } from '../summary/windo
 import { writeSessionSummary } from '../summary/narrativeWriter.js';
 import { SessionRepository } from '../repositories/sessionRepository.js';
 import { ViewRepository, type ViewDefinitionRecord } from '../repositories/viewRepository.js';
+import { recordRequestMetrics } from '../telemetry/requestMetricsRecorder.js';
 
 export interface SessionIngestOptions {
   sessionPath: string;
@@ -93,7 +94,13 @@ export async function ingestCopilotSession(options: SessionIngestOptions): Promi
       updatedAt: now,
     });
     insertPromptTurns(db, workspaceSessionId, parsed);
-    insertRequestMetrics(db, workspaceSessionId, parsed, now);
+    recordRequestMetrics({
+      db,
+      sessionId: workspaceSessionId,
+      metrics: parsed.metrics,
+      promptTurns: parsed.promptTurns,
+      defaultTimestamp: now,
+    });
     insertNarrativeWindows(db, plannedViews, summaryResult.relativePath, now);
   });
 
@@ -151,55 +158,6 @@ function insertPromptTurns(db: Database.Database, sessionId: string, parsed: Par
       message_part_kinds: JSON.stringify(turn.messagePartKinds ?? []),
       variable_kinds: JSON.stringify(turn.variableKinds ?? []),
       timestamp: turn.timestamp,
-    });
-  }
-}
-
-function insertRequestMetrics(db: Database.Database, sessionId: string, parsed: ParseSessionResult, now: number) {
-  const insert = db.prepare(`
-    INSERT INTO request_metrics (
-      id,
-      session_id,
-      request_id,
-      turn_index,
-      response_kind_counts,
-      first_response_keys,
-      message_part_keys,
-      message_part_kinds,
-      variable_kinds,
-      tool_names,
-      todo_snapshot_count,
-      created_at
-    ) VALUES (
-      @id,
-      @session_id,
-      @request_id,
-      @turn_index,
-      @response_kind_counts,
-      @first_response_keys,
-      @message_part_keys,
-      @message_part_kinds,
-      @variable_kinds,
-      @tool_names,
-      @todo_snapshot_count,
-      @created_at
-    )
-  `);
-
-  for (const metric of parsed.metrics) {
-    insert.run({
-      id: makeMetricId(sessionId, metric.requestId),
-      session_id: sessionId,
-      request_id: metric.requestId,
-      turn_index: metric.turnIndex,
-      response_kind_counts: JSON.stringify(metric.responseKindCounts ?? {}),
-      first_response_keys: JSON.stringify(metric.firstResponseKeys ?? {}),
-      message_part_keys: JSON.stringify(metric.messagePartKeys ?? []),
-      message_part_kinds: JSON.stringify(metric.messagePartKinds ?? []),
-      variable_kinds: JSON.stringify(metric.variableKinds ?? []),
-      tool_names: JSON.stringify(metric.toolNames ?? []),
-      todo_snapshot_count: metric.todoSnapshotCount ?? 0,
-      created_at: now,
     });
   }
 }
@@ -297,10 +255,6 @@ function makeSessionId(workspaceId: string, sourceSessionId: string): string {
 
 function makePromptTurnId(sessionId: string, turnIndex: number): string {
   return createHash('sha1').update(`${sessionId}:turn:${turnIndex}`).digest('hex');
-}
-
-function makeMetricId(sessionId: string, requestId: string): string {
-  return createHash('sha1').update(`${sessionId}:request:${requestId}`).digest('hex');
 }
 
 function hashWindow(summaryMarkdown: string, quotes: NarrativeWindowPlan['quotes']) {

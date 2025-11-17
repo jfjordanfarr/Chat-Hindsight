@@ -28,6 +28,7 @@ export interface SessionRecord {
 }
 
 export interface ListSessionsParams {
+  workspaceId?: string;
   status?: SessionStatus;
   limit?: number;
 }
@@ -118,7 +119,7 @@ export class SessionRepository {
 
     this.selectByIdStmt = db.prepare('SELECT * FROM sessions WHERE id = ?');
     this.listStmt = db.prepare(
-      'SELECT * FROM sessions WHERE (@status IS NULL OR status = @status) ORDER BY updated_at DESC LIMIT @limit'
+      'SELECT * FROM sessions WHERE (@workspace_id IS NULL OR workspace_id = @workspace_id) AND (@status IS NULL OR status = @status) ORDER BY updated_at DESC LIMIT @limit'
     );
   }
 
@@ -133,7 +134,11 @@ export class SessionRepository {
 
   list(params: ListSessionsParams = {}): SessionRecord[] {
     const rowLimit = params.limit ?? 50;
-    const rows = this.listStmt.all({ status: params.status ?? null, limit: rowLimit }) as SessionRow[];
+    const rows = this.listStmt.all({
+      workspace_id: params.workspaceId ?? null,
+      status: params.status ?? null,
+      limit: rowLimit,
+    }) as SessionRow[];
     return rows.map(deserialize);
   }
 }

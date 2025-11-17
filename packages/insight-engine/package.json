@@ -12,8 +12,5 @@
     "build": "tsc -p tsconfig.json",
     "clean": "rimraf dist",
     "watch": "tsc -p tsconfig.json --watch"
-  },
-  "dependencies": {
-    "@chat-hindsight/core": "0.0.0"
   }
 }

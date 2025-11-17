@@ -4,8 +4,11 @@ import {
   createIngestWatcher,
   loadWorkspaceConfig,
   openDatabase,
+  evaluateRepeatedFailureInsights,
   type IngestWatcherController,
 } from '@chat-hindsight/core';
+import { InsightDiagnosticsProvider } from '../insights/diagnosticsProvider.js';
+import { ChatParticipantHook } from '../insights/chatParticipantHook.js';
 
 export class IngestController implements vscode.Disposable {
   private readonly statusItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
@@ -14,6 +17,8 @@ export class IngestController implements vscode.Disposable {
   private watcher?: IngestWatcherController;
   private db?: Awaited<ReturnType<typeof openDatabase>>;
   private shutdownPromise?: Promise<void>;
+  private diagnostics?: InsightDiagnosticsProvider;
+  private chatParticipant?: ChatParticipantHook;
 
   constructor(private readonly context: vscode.ExtensionContext) {
     this.statusItem.text = 'Chat Hindsight: initializing…';
@@ -34,6 +39,8 @@ export class IngestController implements vscode.Disposable {
     try {
       const config = await loadWorkspaceConfig({ cwd: workspaceRoot });
       this.db = await openDatabase({ workspaceRoot });
+      this.diagnostics = new InsightDiagnosticsProvider(workspaceRoot);
+      this.chatParticipant = new ChatParticipantHook({ db: this.db, workspaceId: config.workspaceId });
       this.watcher = await createIngestWatcher({
         workspaceRoot,
         config,
@@ -59,6 +66,15 @@ export class IngestController implements vscode.Disposable {
               'info',
               `Completed ${this.formatLabel(event.sessionPath)} → ${event.result.summaryPath ?? 'n/a'} (${event.result.windowCount} windows).`
             );
+            if (this.db) {
+              const insights = evaluateRepeatedFailureInsights({ db: this.db, workspaceId: config.workspaceId, config });
+              if (insights.length > 0) {
+                this.log('info', `Repeated failure insights refreshed (${insights.length} active).`);
+              }
+              this.diagnostics?.publish(insights);
+            } else {
+              this.diagnostics?.clear();
+            }
           },
           onSessionSkipped: (event) => {
             this.activeSessions.delete(event.sessionPath);
@@ -77,7 +93,7 @@ export class IngestController implements vscode.Disposable {
       });
 
       await this.watcher.start();
-      this.context.subscriptions.push(this.statusItem, this.output);
+      this.context.subscriptions.push(this.statusItem, this.output, this.diagnostics, this.chatParticipant);
     } catch (error) {
       this.updateStatus('error');
       this.log('error', 'Failed to start Chat Hindsight watcher:', error);
@@ -99,6 +115,8 @@ export class IngestController implements vscode.Disposable {
         await this.watcher?.stop();
       } finally {
         this.db?.close();
+        this.diagnostics?.dispose();
+        this.chatParticipant?.dispose();
         this.statusItem.dispose();
         this.output.dispose();
       }

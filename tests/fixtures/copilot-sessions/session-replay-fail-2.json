@@ -1,0 +1,50 @@
+{
+  "version": 3,
+  "responderUsername": "GitHub Copilot",
+  "initialLocation": "terminal",
+  "requests": [
+    {
+      "id": "request_fail_2a",
+      "timestamp": "2025-11-16T19:20:00.000Z",
+      "message": {
+        "role": "user",
+        "parts": [
+          {
+            "kind": "text",
+            "text": "One more time: uv pip install speckit"
+          }
+        ]
+      },
+      "response": [
+        {
+          "kind": "thinking",
+          "message": "Trying again"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolName": "terminalCommand",
+          "invocationMessage": "uv pip install speckit",
+          "pastTenseMessage": "uv pip install speckit finished",
+          "isComplete": false,
+          "isConfirmed": true,
+          "toolSpecificData": {
+            "exitCode": 1
+          }
+        },
+        {
+          "kind": "text",
+          "message": "Still failing with the same error."
+        },
+        {
+          "kind": "undoStop",
+          "message": "Command failed"
+        }
+      ],
+      "todoSnapshots": []
+    }
+  ],
+  "sessionId": "session-replay-fail-2",
+  "creationDate": 1731784800000,
+  "lastMessageDate": 1731784800000,
+  "customTitle": "Replay Fail Session 2"
+}

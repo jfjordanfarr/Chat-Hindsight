@@ -10,3 +10,5 @@ export * from './summary/windowPlanner.js';
 export * from './summary/narrativeWriter.js';
 export * from './watchers/ingestWatcher.js';
 export * from './server/routes/sessionsRoutes.js';
+export * from './repositories/insightRepository.js';
+export * from './insights/repeatedFailureService.js';

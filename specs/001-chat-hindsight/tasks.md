@@ -59,14 +59,14 @@
 
 ### Tests for User Story 2
 
-- [ ] T017 [P] [US2] Build replay harness test `tests/replay/insights/repeated-failure.spec.ts` using recorded command failures to validate alert timing.
+- [X] T017 [P] [US2] Build replay harness test `tests/replay/insights/repeated-failure.spec.ts` using recorded command failures to validate alert timing.
 
 ### Implementation for User Story 2
 
-- [ ] T018 [P] [US2] Extend ingestion to capture per-request telemetry in `packages/core/src/telemetry/requestMetricsRecorder.ts` and persist into `request_metrics`.
-- [ ] T019 [US2] Implement insight detectors in `packages/insight-engine/src/patterns/repeatedFailureDetector.ts` (signatures, streak tracking, resolution rules).
-- [ ] T020 [US2] Implement diagnostics publisher in `packages/vscode-extension/src/insights/diagnosticsProvider.ts` mapping InsightSignals to VS Code problems.
-- [ ] T021 [US2] Implement chatParticipant hook in `packages/vscode-extension/src/insights/chatParticipantHook.ts` to inject reminders referencing prior failures.
+- [X] T018 [P] [US2] Extend ingestion to capture per-request telemetry in `packages/core/src/telemetry/requestMetricsRecorder.ts` and persist into `request_metrics`.
+- [X] T019 [US2] Implement insight detectors in `packages/insight-engine/src/patterns/repeatedFailureDetector.ts` (signatures, streak tracking, resolution rules).
+- [X] T020 [US2] Implement diagnostics publisher in `packages/vscode-extension/src/insights/diagnosticsProvider.ts` mapping InsightSignals to VS Code problems.
+- [X] T021 [US2] Implement chatParticipant hook in `packages/vscode-extension/src/insights/chatParticipantHook.ts` to inject reminders referencing prior failures.
 - [ ] T022 [US2] Expose `/v1/insights` and `/v1/insights/{insightId}/acknowledge` routes in `packages/core/src/server/routes/insightsRoutes.ts`.
 - [ ] T023 [US2] Add CLI surface in `packages/cli/src/commands/insights.ts` for listing, acknowledging, and resolving InsightSignals.
 

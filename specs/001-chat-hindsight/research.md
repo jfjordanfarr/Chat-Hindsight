@@ -89,15 +89,16 @@ _All questions originate from the `/speckit.plan` Phase 0 checklist. Each entry 
   - *Hand-authored schema description*: would risk drift; empirical parsing keeps us grounded.
 
 ## 12. Response-Kind Instrumentation & Insight Seeds
-- **Decision**: During ingestion, aggregate per-request metrics (response kind counts, first message-part key sets, tool names invoked) and store them in a `request_metrics` table keyed by `requestId` (e.g., `request_ca206250-04eb-42a2-88d2-50c1a6fc3ded`).
-- **Rationale**: The analyzer output (`AI-Agent-Workspace/tmp/copilot-session-summary.json`) proves this metadata is lightweight yet powerful: we can detect unusually long `thinking` streaks (up to 104 entries), identify when `dynamic` parts appear (e.g., synthesized files), and correlate `prepareToolInvocation` events with alerts before the actual tool runs.
-- **Alternatives Considered**:
   - *Aggregate only at session level*: loses the per-request resolution needed for proactive diagnostics.
   - *Store entire response arrays in SQLite blobs without metrics*: pushes pattern detection to runtime and slows alerting.
 
 ## 13. npm Workspace Compatibility (Node 22.14.0)
-- **Decision**: Avoid the `"workspace:*"` protocol inside workspace package manifests and instead pin intra-repo dependencies to the matching placeholder version (`"0.0.0"`). Rely on npm’s default `link-workspace-packages` behavior to symlink those dependencies during installs, then publish real semver versions later.
-- **Rationale**: npm 11.4.2 + Node 22.14.0 errors with `EUNSUPPORTEDPROTOCOL` when a workspace package declares `"workspace:*"` in its own `dependencies`. Switching the spec to an explicit version allowed `npm install` to generate `package-lock.json` without downgrading Node or npm, aligning with the constitution’s preference for local determinism.
-- **Alternatives Considered**:
   - *Downgrade npm/Node*: temporarily viable but brittle; we would need to juggle toolchains between repos.
   - *Use `file:../core` specifiers*: would require cleanup before publishing and obscures intent compared to matching version placeholders.
+
+## 14. Copilot-Aware Extension Testing
+- **Decision**: Build a specialized VS Code test harness that can load GitHub Copilot + Copilot Chat inside `@vscode/test-electron` by scripting CLI installs (`--install-extension GitHub.copilot GitHub.copilot-chat`) and pointing `--user-data-dir` at a sanitized profile that already has Copilot signed in. Disable the default `--disable-extensions` flag so the Chat Hindsight participant can interact with the real Copilot stack, and fall back to a manual checklist plus mock request harness when Copilot access is unavailable.
+- **Rationale**: The default test runner launches with `--disable-extensions`, meaning Copilot is never present, and every run starts with an empty profile that lacks authentication. Installing the Copilot extensions via the downloaded CLI (see Symflower’s guidance on modifying VS Code installations) and reusing a prepared user-data directory keeps the test instance online without hard-coding secrets. Mock request helpers let us unit-test the chat handler without Copilot while the manual workflow verifies parity against the real UI.
+- **Alternatives Considered**:
+  - *Rely solely on headless mocks*: would never prove that diagnostics and chatParticipant hooks appear in the real Copilot chat pane.
+  - *Manually toggle Copilot during every regression run*: high-friction, not automatable, and vulnerable to VS Code updates resetting settings.

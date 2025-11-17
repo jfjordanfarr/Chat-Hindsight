@@ -14,6 +14,7 @@
     "watch": "tsc -p tsconfig.json --watch"
   },
   "dependencies": {
+    "@chat-hindsight/insight-engine": "0.0.0",
     "better-sqlite3": "^9.1.1",
     "fastify": "^4.28.1",
     "jsonc-parser": "^3.2.1",

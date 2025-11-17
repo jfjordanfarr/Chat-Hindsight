@@ -1,6 +1,11 @@
 import path from 'node:path';
 import process from 'node:process';
-import { createIngestWatcher, loadWorkspaceConfig, openDatabase } from '@chat-hindsight/core';
+import {
+  createIngestWatcher,
+  loadWorkspaceConfig,
+  openDatabase,
+  evaluateRepeatedFailureInsights,
+} from '@chat-hindsight/core';
 
 export interface IngestWatchCommandOptions {
   workspaceRoot?: string;
@@ -30,6 +35,10 @@ export async function ingestWatchCommand(options: IngestWatchCommandOptions = {}
         console.log(
           `Completed ${path.basename(event.sessionPath)} → summary ${event.result.summaryPath ?? 'n/a'} (${event.result.windowCount} windows).`
         );
+        const insights = evaluateRepeatedFailureInsights({ db, workspaceId: config.workspaceId, config });
+        if (insights.length > 0) {
+          console.log(`Detected ${insights.length} repeated failure insight(s).`);
+        }
       },
       onSessionSkipped: (event) => {
         console.log(`Skipped ${path.basename(event.sessionPath)} (${event.reason}).`);

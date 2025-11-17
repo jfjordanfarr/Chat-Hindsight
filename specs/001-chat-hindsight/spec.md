@@ -148,6 +148,7 @@ A tools engineer needs authoritative documentation of the GitHub Copilot chat JS
 - Q: Do we also need per-day canonical narratives in addition to per-session summaries? → A: Yes—emit both the per-session `YYYY-MM-DDTHHMMSSZ.SUMMARY.md` artifacts and a stitched `YYYY-MM-DD.NARRATIVE.md` file so every calendar day has a single authoritative narrative replacement for `devHistory.summarizeDay`.
 - Q: What evidence threshold should trigger proactive failure alerts? → A: Fire the alert once the same failure is observed three or more times across the most recent two chat history files (most streaks occur within a single file, but we still look back one additional session to be safe).
 - Q: How are per-session artifact filenames derived to avoid collisions? → A: Use human-readable UTC timestamps (second precision, e.g., `YYYY-MM-DDTHHMMSSZ`) instead of GUID suffixes so ordering stays chronological and multi-contributor repos avoid filename clashes.
+- Q: How can we verify Copilot-facing diagnostics and chatParticipant output when the VS Code test host disables other extensions? → A: Create a dedicated `@vscode/test-electron` runner that installs GitHub Copilot + Copilot Chat via the downloaded CLI, launches with a sanitized `--user-data-dir` containing the signed-in Copilot profile, and disables the default `--disable-extensions` flag; pair this with a mock request helper plus a manual Extension Development Host checklist so we always have both automated and human validation paths.
 
 ## Success Criteria *(mandatory)*
 

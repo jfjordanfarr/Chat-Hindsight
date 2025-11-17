@@ -71,6 +71,12 @@ tests/
 
 **Structure Decision**: Adopt a multi-package monorepo under `packages/` to separate concerns (core parsing vs. extension UI vs. schema registry) while keeping AI-Agent-Workspace for ephemeral tooling mandated by the constitution.
 
+## Copilot Surface Verification Strategy
+
+- **Automated harness**: Extend our `@vscode/test-electron` runner to call `downloadAndUnzipVSCode`, then install `GitHub.copilot` + `GitHub.copilot-chat` via the returned CLI (`--install-extension … --force`). Launch tests with a sanitized `--user-data-dir` that already contains Copilot credentials so the Chat Hindsight participant can interact with the real Copilot UI. Drop the default `--disable-extensions` flag in this mode and keep fixtures under `tests/extension/copilot/**` to gate long-running runs behind `npm run test:ext:copilot`.
+- **Hybrid coverage**: Keep a mock-friendly helper that invokes our chat handler directly (no Copilot) so determinism-focused unit tests can run in CI without secrets, while the Copilot-enabled harness validates diagnostics + participant streaming end-to-end on developer machines.
+- **Manual fallback**: Document a short checklist in the repo (Quickstart + README) for validating diagnostics/chat output inside a standard Extension Development Host (`npm run dev:ext`) in case the automated harness fails due to model access limits. This ensures we always have a reproducible manual verification path.
+
 ## Complexity Tracking
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
