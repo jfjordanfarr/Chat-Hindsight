@@ -1,0 +1,99 @@
+{
+  "version": 3,
+  "responderUsername": "GitHub Copilot",
+  "initialLocation": "panel",
+  "requests": [
+    {
+      "requestId": "r1",
+      "timestamp": "2025-11-18T15:00:00.000Z",
+      "message": {
+        "parts": [
+          {
+            "kind": "text",
+            "text": "Check build status"
+          }
+        ]
+      },
+      "response": [
+        {
+          "kind": "thinking",
+          "message": "Summarized conversation history...\nAnalyzing latest state..."
+        },
+        {
+          "kind": "final",
+          "message": "**Plan**\n- Run npm run test"
+        },
+        {
+          "kind": "toolUse",
+          "toolName": "terminalCommand",
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "npm run test"
+            },
+            "terminalCommandOutput": {
+              "text": "Tests failed.",
+              "truncated": false
+            },
+            "exitCode": 1,
+            "terminalCommandId": "cmd-1"
+          },
+          "toolCallId": "tool-1",
+          "isComplete": true,
+          "isConfirmed": false
+        },
+        {
+          "kind": "exit",
+          "message": "Ran terminal command: npm run test\nExit code: 1"
+        }
+      ]
+    },
+    {
+      "requestId": "r2",
+      "timestamp": "2025-11-18T15:05:00.000Z",
+      "message": {
+        "parts": [
+          {
+            "kind": "text",
+            "text": "Retry build"
+          }
+        ]
+      },
+      "response": [
+        {
+          "kind": "final",
+          "message": "Re-running tests."
+        },
+        {
+          "kind": "toolUse",
+          "toolName": "terminalCommand",
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "npm run test -- --watch"
+            },
+            "terminalCommandOutput": {
+              "text": "All good!",
+              "truncated": false
+            },
+            "exitCode": 0,
+            "terminalCommandId": "cmd-2",
+            "autoApproveInfo": {
+              "value": "auto-approved"
+            }
+          },
+          "toolCallId": "tool-2",
+          "isComplete": true,
+          "isConfirmed": true
+        },
+        {
+          "kind": "exit",
+          "message": "Ran terminal command: npm run test -- --watch\nExit code: 0"
+        }
+      ]
+    }
+  ],
+  "sessionId": "sample-session",
+  "creationDate": 1731932400000,
+  "lastMessageDate": 1731932700000
+}

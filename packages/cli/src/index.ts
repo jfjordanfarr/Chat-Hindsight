@@ -7,6 +7,7 @@ import { ingestWatchCommand } from './commands/ingestWatch.js';
 import { insightsCommand } from './commands/insights.js';
 import { viewsCommand } from './commands/views.js';
 import { liveReportCommand } from './commands/liveReport.js';
+import { rehydrationWatchCommand } from './commands/rehydrationWatch.js';
 
 export async function runCli(argv = process.argv.slice(2)): Promise<void> {
   const [command, ...rest] = argv;
@@ -34,6 +35,14 @@ export async function runCli(argv = process.argv.slice(2)): Promise<void> {
     return;
   }
 
+  if (command === 'rehydration') {
+    const [subcommand, ...remaining] = rest;
+    if (!subcommand || subcommand === 'watch') {
+      await rehydrationWatchCommand(remaining);
+      return;
+    }
+  }
+
   printHelp();
   process.exitCode = 1;
 }
@@ -45,6 +54,7 @@ function printHelp() {
   console.log('  chat-hindsight insights ...   # List or update insight signals');
   console.log('  chat-hindsight views ...      # Manage and materialize custom views');
   console.log('  chat-hindsight live-report    # Generate a live Copilot intelligence report');
+  console.log('  chat-hindsight rehydration watch [options]   # Auto-generate rehydration artifacts on autosummary');
 }
 
 const modulePath = fileURLToPath(import.meta.url);

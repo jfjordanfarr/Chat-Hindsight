@@ -1,4 +1,6 @@
 import type Database from 'better-sqlite3';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import path from 'node:path';
 import { SessionRepository } from '../repositories/sessionRepository.js';
 import { RequestMetricsRepository } from '../repositories/requestMetricsRepository.js';
 import { PromptTurnRepository } from '../repositories/promptTurnRepository.js';
@@ -64,6 +66,7 @@ export interface LiveConversationReport {
   insights: {
     active: InsightRecord[];
   };
+  rehydration: RehydrationTelemetry;
   markdown: string;
 }
 
@@ -106,6 +109,8 @@ export function generateLiveConversationReport(options: GenerateLiveConversation
     .listByWorkspace(options.workspaceId)
     .filter((record) => record.state !== 'resolved');
 
+  const rehydration = collectRehydrationTelemetry();
+
   if (sessions.length === 0) {
     return {
       generatedAt: Date.now(),
@@ -121,7 +126,8 @@ export function generateLiveConversationReport(options: GenerateLiveConversation
         latestFailures: [],
       },
       insights: { active: insights },
-      markdown: buildEmptyMarkdown(options.workspaceId),
+      rehydration,
+      markdown: buildEmptyMarkdown(options.workspaceId, rehydration),
     };
   }
 
@@ -264,7 +270,8 @@ export function generateLiveConversationReport(options: GenerateLiveConversation
     insights: {
       active: insights,
     },
-    markdown: buildMarkdown(options.workspaceId, sessionSummaries, summaryBlock),
+    rehydration,
+    markdown: buildMarkdown(options.workspaceId, sessionSummaries, summaryBlock, rehydration),
   };
 }
 
@@ -367,7 +374,8 @@ function buildMarkdown(
     distinctCommands: number;
     topFailingCommands: LiveCommandStat[];
     latestFailures: LiveFailureEvent[];
-  }
+  },
+  rehydration: RehydrationTelemetry
 ): string {
   const lines: string[] = [];
   lines.push('# Chat Hindsight — Live Report');
@@ -377,6 +385,19 @@ function buildMarkdown(
     `Sessions monitored: **${summary.totalSessions}** · Commands observed: **${summary.totalAttempts}** · Failure rate: **${formatPercent(summary.failureRate)}** (${summary.totalFailures}/${summary.totalAttempts})`
   );
   lines.push(`Distinct commands: **${summary.distinctCommands}**`);
+  lines.push('');
+
+  lines.push('## Rehydration telemetry');
+  if (rehydration.reportCount === 0) {
+    lines.push('_No rehydration recovery data yet._');
+  } else {
+    lines.push(`Reports captured: **${rehydration.reportCount}**`);
+    if (rehydration.latestReport) {
+      lines.push(
+        `Last report: ${rehydration.latestReport.generatedAt} · autosummary events: ${rehydration.latestReport.autosummaryEventCount} · plan lines: ${rehydration.latestReport.planLineCount} · recent commands: ${rehydration.latestReport.recentCommandCount}`
+      );
+    }
+  }
   lines.push('');
 
   if (summary.topFailingCommands.length > 0) {
@@ -424,8 +445,79 @@ function buildMarkdown(
   return lines.join('\n');
 }
 
-function buildEmptyMarkdown(workspaceId: string): string {
-  return `# Chat Hindsight — Live Report\nWorkspace **${workspaceId}** has no ingested sessions yet.`;
+function buildEmptyMarkdown(workspaceId: string, rehydration: RehydrationTelemetry): string {
+  const lines: string[] = [];
+  lines.push('# Chat Hindsight — Live Report');
+  lines.push(`Workspace **${workspaceId}** · Generated ${new Date().toISOString()}`);
+  lines.push('');
+  lines.push('No summarized sessions yet.');
+  lines.push('');
+  lines.push('## Rehydration telemetry');
+  if (rehydration.reportCount === 0) {
+    lines.push('_No rehydration recovery data yet._');
+  } else {
+    lines.push(`Reports captured: **${rehydration.reportCount}**`);
+  }
+  lines.push('');
+  return lines.join('\n');
+}
+
+export interface RehydrationTelemetry {
+  reportCount: number;
+  latestReport?: {
+    generatedAt: string;
+    transcriptPath: string;
+    autosummaryEventCount: number;
+    planLineCount: number;
+    recentCommandCount: number;
+  };
+}
+
+function collectRehydrationTelemetry(): RehydrationTelemetry {
+  const directory = path.resolve('AI-Agent-Workspace', 'ChatHistory', 'derived', 'live', 'rehydration');
+  if (!existsSync(directory)) {
+    return { reportCount: 0 } satisfies RehydrationTelemetry;
+  }
+
+  const files = readdirSync(directory)
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => ({
+      name,
+      fullPath: path.join(directory, name),
+      mtime: statSync(path.join(directory, name)).mtimeMs,
+    }))
+    .sort((a, b) => b.mtime - a.mtime);
+
+  if (files.length === 0) {
+    return { reportCount: 0 } satisfies RehydrationTelemetry;
+  }
+
+  const latest = files[0];
+  try {
+    const payload = JSON.parse(readFileSync(latest.fullPath, 'utf8')) as {
+      generatedAt?: string;
+      transcriptPath?: string;
+      autosummaryEvents?: unknown[];
+      lastPlan?: { lines?: unknown[] };
+      recentCommands?: unknown[];
+    };
+
+    return {
+      reportCount: files.length,
+      latestReport: {
+        generatedAt: payload.generatedAt ?? new Date(latest.mtime).toISOString(),
+        transcriptPath: payload.transcriptPath ?? latest.fullPath,
+        autosummaryEventCount: Array.isArray(payload.autosummaryEvents) ? payload.autosummaryEvents.length : 0,
+        planLineCount: Array.isArray(payload.lastPlan?.lines) ? payload.lastPlan!.lines.length : 0,
+        recentCommandCount: Array.isArray(payload.recentCommands) ? payload.recentCommands.length : 0,
+      },
+    } satisfies RehydrationTelemetry;
+  } catch (error) {
+    console.warn(`Failed to parse rehydration report ${latest.fullPath}:`, error);
+    return {
+      reportCount: files.length,
+    } satisfies RehydrationTelemetry;
+  }
 }
 
 function formatPercent(value: number): string {
