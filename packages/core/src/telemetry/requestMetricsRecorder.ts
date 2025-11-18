@@ -1,6 +1,6 @@
 import type Database from 'better-sqlite3';
 import { createHash } from 'node:crypto';
-import type { ParsedPromptTurn, ParsedRequestMetric } from '../types/copilot.js';
+import type { ParsedPromptTurn, ParsedRequestMetric, ParsedTerminalInvocation } from '../types/copilot.js';
 
 export interface RecordRequestMetricsOptions {
   db: Database.Database;
@@ -21,6 +21,29 @@ export interface RequestTelemetryEvent {
   responseKindCounts: Record<string, number>;
   occurredAt: number;
   failureReasons: string[];
+  undoStopCount: number;
+  terminalInvocations: ClassifiedTerminalInvocation[];
+  terminalFailureCount: number;
+  terminalSuccessCount: number;
+}
+
+export interface ClassifiedTerminalInvocation {
+  toolCallId?: string;
+  toolId?: string;
+  terminalCommandId?: string;
+  commandLineOriginal?: string;
+  commandLineEdited?: string;
+  language?: string;
+  autoApproveLabel?: string;
+  terminalCommandUri?: string;
+  exitCode?: number | null;
+  outputFormat?: 'text' | 'html' | 'unknown';
+  outputPreview?: string;
+  outputTruncated?: boolean;
+  isComplete?: boolean;
+  isConfirmed?: boolean;
+  status: 'succeeded' | 'failed' | 'unknown';
+  failureSignals: string[];
 }
 
 export function recordRequestMetrics(options: RecordRequestMetricsOptions): RequestTelemetryEvent[] {
@@ -39,6 +62,11 @@ export function recordRequestMetrics(options: RecordRequestMetricsOptions): Requ
       tool_names,
       todo_snapshot_count,
       command_lines,
+      failure_reasons,
+      terminal_invocations,
+      undo_stop_count,
+      terminal_failure_count,
+      terminal_success_count,
       created_at
     ) VALUES (
       @id,
@@ -53,6 +81,11 @@ export function recordRequestMetrics(options: RecordRequestMetricsOptions): Requ
       @tool_names,
       @todo_snapshot_count,
       @command_lines,
+      @failure_reasons,
+      @terminal_invocations,
+      @undo_stop_count,
+      @terminal_failure_count,
+      @terminal_success_count,
       @created_at
     )
   `);
@@ -70,6 +103,13 @@ export function recordRequestMetrics(options: RecordRequestMetricsOptions): Requ
     const commandText = (userTurn?.text ?? '').trim();
     const responseText = (copilotTurn?.text ?? '').trim();
     const occurredAt = userTurn?.timestamp ?? defaultTimestamp;
+    const terminalSummary = summarizeTerminalInvocations(metric.terminalInvocations ?? []);
+    const failureReasons = detectFailureReasons({
+      responseKindCounts: metric.responseKindCounts,
+      responseText,
+      undoStopCount: metric.undoStopCount,
+      terminalInvocations: terminalSummary.invocations,
+    });
 
     insert.run({
       id: metricId,
@@ -84,6 +124,11 @@ export function recordRequestMetrics(options: RecordRequestMetricsOptions): Requ
       tool_names: JSON.stringify(metric.toolNames ?? []),
       todo_snapshot_count: metric.todoSnapshotCount ?? 0,
       command_lines: JSON.stringify(metric.commandLines ?? []),
+      failure_reasons: JSON.stringify(failureReasons),
+      terminal_invocations: JSON.stringify(terminalSummary.invocations),
+      undo_stop_count: metric.undoStopCount ?? 0,
+      terminal_failure_count: terminalSummary.failureCount,
+      terminal_success_count: terminalSummary.successCount,
       created_at: occurredAt,
     });
 
@@ -97,7 +142,11 @@ export function recordRequestMetrics(options: RecordRequestMetricsOptions): Requ
       responseText,
       responseKindCounts: metric.responseKindCounts ?? {},
       occurredAt,
-      failureReasons: detectFailureReasons(metric.responseKindCounts, responseText),
+      failureReasons,
+      undoStopCount: metric.undoStopCount ?? 0,
+      terminalInvocations: terminalSummary.invocations,
+      terminalFailureCount: terminalSummary.failureCount,
+      terminalSuccessCount: terminalSummary.successCount,
     });
   }
 
@@ -105,22 +154,36 @@ export function recordRequestMetrics(options: RecordRequestMetricsOptions): Requ
 }
 
 export function deriveCommandSignature(commandText: string): string {
-  const fenced = extractFencedCommand(commandText);
-  if (fenced) {
-    return normalizeCommand(fenced);
+  const candidates: string[] = [];
+  const addCandidate = (value: string | undefined) => {
+    if (value && value.trim()) {
+      candidates.push(value);
+    }
+  };
+
+  addCandidate(extractFencedCommand(commandText));
+  addCandidate(extractInlineCommand(commandText));
+  addCandidate(extractSingleLineCommand(commandText));
+
+  for (const candidate of extractCommandTexts(commandText)) {
+    if (candidate && candidate.trim()) {
+      candidates.push(candidate);
+    }
   }
 
-  const inline = extractInlineCommand(commandText);
-  if (inline) {
-    return normalizeCommand(inline);
+  const seen = new Set<string>();
+  for (const candidate of candidates) {
+    if (seen.has(candidate)) {
+      continue;
+    }
+    seen.add(candidate);
+    const normalized = normalizeCommand(candidate);
+    if (normalized) {
+      return normalized;
+    }
   }
 
-  const firstLine = extractSingleLineCommand(commandText);
-  if (!firstLine) {
-    return '';
-  }
-
-  return normalizeCommand(firstLine);
+  return '';
 }
 
 export function extractCommandTexts(commandText: string): string[] {
@@ -326,20 +389,168 @@ function stripLeadingDirectoryChanges(command: string): string {
   return text.trim();
 }
 
-export function detectFailureReasons(
-  responseKindCounts: Record<string, number> | undefined,
-  responseText: string
-): string[] {
-  const reasons: string[] = [];
-  if ((responseKindCounts?.undoStop ?? 0) > 0) {
-    reasons.push('undoStop');
+interface FailureDetectionContext {
+  responseKindCounts?: Record<string, number>;
+  responseText?: string;
+  undoStopCount?: number;
+  terminalInvocations?: ClassifiedTerminalInvocation[];
+}
+
+function detectFailureReasons(context: FailureDetectionContext): string[] {
+  const reasons = new Set<string>();
+  const undoCount = context.undoStopCount ?? context.responseKindCounts?.undoStop ?? 0;
+  if ((undoCount ?? 0) > 0) {
+    reasons.add('undoStop');
   }
-  if (/\b(error|failed|unable|denied|timeout)\b/i.test(responseText)) {
-    reasons.push('responseText');
+
+  for (const invocation of context.terminalInvocations ?? []) {
+    if (invocation.status === 'failed') {
+      reasons.add('terminalOutput');
+      for (const signal of invocation.failureSignals) {
+        reasons.add(`terminal:${signal}`);
+      }
+    }
   }
-  return reasons;
+
+  if (context.responseText && /\b(error|failed|unable|denied|timeout)\b/i.test(context.responseText)) {
+    reasons.add('responseText');
+  }
+
+  return [...reasons];
 }
 
 export function makeMetricId(sessionId: string, requestId: string): string {
   return createHash('sha1').update(`${sessionId}:request:${requestId}`).digest('hex');
+}
+
+interface TerminalClassificationResult {
+  invocations: ClassifiedTerminalInvocation[];
+  failureCount: number;
+  successCount: number;
+}
+
+function summarizeTerminalInvocations(invocations: ParsedTerminalInvocation[]): TerminalClassificationResult {
+  if (!invocations || invocations.length === 0) {
+    return { invocations: [], failureCount: 0, successCount: 0 } satisfies TerminalClassificationResult;
+  }
+
+  const classified: ClassifiedTerminalInvocation[] = [];
+  let failures = 0;
+  let successes = 0;
+
+  for (const invocation of invocations) {
+    const result = classifyTerminalInvocation(invocation);
+    classified.push(result);
+    if (result.status === 'failed') {
+      failures += 1;
+    } else if (result.status === 'succeeded') {
+      successes += 1;
+    }
+  }
+
+  return {
+    invocations: classified,
+    failureCount: failures,
+    successCount: successes,
+  } satisfies TerminalClassificationResult;
+}
+
+function classifyTerminalInvocation(invocation: ParsedTerminalInvocation): ClassifiedTerminalInvocation {
+  const outputText = invocation.outputText ?? '';
+  const signalSet = new Set<string>(collectTerminalFailureSignals(outputText));
+  const exitCode = invocation.exitCode ?? undefined;
+
+  let status: ClassifiedTerminalInvocation['status'] = 'unknown';
+  if (typeof exitCode === 'number') {
+    if (exitCode === 0) {
+      status = signalSet.size > 0 ? 'failed' : 'succeeded';
+    } else {
+      signalSet.add(`exitCode(${exitCode})`);
+      status = 'failed';
+    }
+  } else if (signalSet.size > 0) {
+    status = 'failed';
+  } else if (invocation.isComplete || invocation.isConfirmed) {
+    status = 'succeeded';
+  } else {
+    status = 'unknown';
+  }
+
+  const failureSignals = [...signalSet];
+
+  return {
+    toolCallId: invocation.toolCallId,
+    toolId: invocation.toolId,
+    terminalCommandId: invocation.terminalCommandId,
+    commandLineOriginal: invocation.commandLineOriginal,
+    commandLineEdited: invocation.commandLineEdited,
+    language: invocation.language,
+    autoApproveLabel: invocation.autoApproveLabel,
+    terminalCommandUri: invocation.terminalCommandUri,
+    exitCode: exitCode ?? null,
+    outputFormat: invocation.outputFormat,
+    outputPreview: clipText(outputText, 2000),
+    outputTruncated: invocation.outputTruncated,
+    isComplete: invocation.isComplete,
+    isConfirmed: invocation.isConfirmed,
+    status,
+    failureSignals,
+  } satisfies ClassifiedTerminalInvocation;
+}
+
+function collectTerminalFailureSignals(output: string): string[] {
+  if (!output) {
+    return [];
+  }
+
+  const signals = new Set<string>();
+  const lower = output.toLowerCase();
+
+  const exitMatch = output.match(/exit code\s*[:=]\s*(-?\d+)/i);
+  if (exitMatch) {
+    const code = Number(exitMatch[1]);
+    if (Number.isFinite(code) && code !== 0) {
+      signals.add(`nonZeroExit(${code})`);
+    }
+  }
+
+  if (/test run failed/i.test(output) || /failed to run/i.test(output)) {
+    signals.add('testRunFailed');
+  }
+  if (/command not found/i.test(lower) || /is not recognized/i.test(lower)) {
+    signals.add('commandNotFound');
+  }
+  if (/missing file specification/i.test(lower) || /no such file/i.test(lower)) {
+    signals.add('missingFile');
+  }
+  if (/parsererror/i.test(lower) || /syntax error/i.test(lower) || /^at line:\d+/im.test(output)) {
+    signals.add('parserError');
+  }
+  if (/exception/i.test(lower) || /traceback/i.test(lower)) {
+    signals.add('exception');
+  }
+  if (/fatal:/i.test(output)) {
+    signals.add('fatal');
+  }
+  if (/permission denied/i.test(lower)) {
+    signals.add('permissionDenied');
+  }
+  if (/sigint|sigterm|killed by signal/i.test(lower) || /\^c/.test(output)) {
+    signals.add('manualInterrupt');
+  }
+  if (/error:\s*(?!0x)/i.test(output)) {
+    signals.add('error');
+  }
+
+  return [...signals];
+}
+
+function clipText(value: string, maxLength: number): string | undefined {
+  if (!value) {
+    return undefined;
+  }
+  if (value.length <= maxLength) {
+    return value;
+  }
+  return `${value.slice(0, maxLength)}…`;
 }

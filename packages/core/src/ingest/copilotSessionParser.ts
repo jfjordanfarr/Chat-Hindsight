@@ -1,6 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { ParsedCopilotSession, ParsedPromptTurn, ParsedRequestMetric } from '../types/copilot.js';
+import {
+  ParsedCopilotSession,
+  ParsedPromptTurn,
+  ParsedRequestMetric,
+  ParsedTerminalInvocation,
+} from '../types/copilot.js';
 
 interface RawCopilotSession {
   version: number;
@@ -66,7 +71,15 @@ export async function parseCopilotSession(filePath: string, schemaVersion = '3.0
     const userTurnIndex = turnIndex;
     turnIndex += 1;
 
-    const { responseText, kindCounts, toolNames, firstResponseKeys, commandLines } = collectResponseData(request);
+    const {
+      responseText,
+      kindCounts,
+      toolNames,
+      firstResponseKeys,
+      commandLines,
+      terminalInvocations,
+      undoStopCount,
+    } = collectResponseData(request);
     todoSnapshotCount += (request.todoSnapshots?.length ?? 0);
     incrementKindCounts(responseKindCounts, kindCounts);
 
@@ -92,6 +105,8 @@ export async function parseCopilotSession(filePath: string, schemaVersion = '3.0
       toolNames,
       todoSnapshotCount: request.todoSnapshots?.length ?? 0,
       commandLines,
+      terminalInvocations,
+      undoStopCount,
     });
   }
 
@@ -159,10 +174,15 @@ function collectResponseData(request: RawCopilotRequest) {
   const toolNames: string[] = [];
   const firstResponseKeys: Record<string, string[]> = {};
   const commandLines: string[] = [];
+  const terminalInvocations: ParsedTerminalInvocation[] = [];
+  let undoStopCount = 0;
 
   for (const entry of request.response ?? []) {
     const kind = entry.kind ?? 'unknown';
     kindCounts[kind] = (kindCounts[kind] ?? 0) + 1;
+    if (kind === 'undoStop') {
+      undoStopCount += 1;
+    }
     const extractedTexts = extractResponseTexts(entry);
     if (extractedTexts.length > 0) {
       responseText.push(...extractedTexts);
@@ -176,6 +196,10 @@ function collectResponseData(request: RawCopilotRequest) {
     const commandLine = extractCommandLine(entry);
     if (commandLine) {
       commandLines.push(commandLine);
+    }
+    const terminalInvocation = extractTerminalInvocation(entry);
+    if (terminalInvocation) {
+      terminalInvocations.push(terminalInvocation);
     }
   }
 
@@ -191,6 +215,8 @@ function collectResponseData(request: RawCopilotRequest) {
     toolNames,
     firstResponseKeys,
     commandLines,
+    terminalInvocations,
+    undoStopCount,
   };
 }
 
@@ -263,4 +289,115 @@ function incrementKindCounts(target: Record<string, number>, additions: Record<s
   for (const [kind, count] of Object.entries(additions)) {
     target[kind] = (target[kind] ?? 0) + count;
   }
+}
+
+function extractTerminalInvocation(entry: Record<string, unknown>): ParsedTerminalInvocation | undefined {
+  const toolSpecificData = (entry as { toolSpecificData?: unknown }).toolSpecificData;
+  if (!toolSpecificData || typeof toolSpecificData !== 'object') {
+    return undefined;
+  }
+
+  const toolName = (entry as { toolName?: unknown }).toolName;
+  const kind = (toolSpecificData as { kind?: unknown }).kind;
+  const looksLikeTerminal =
+    kind === 'terminal' ||
+    toolName === 'terminalCommand' ||
+    (toolSpecificData as { commandLine?: unknown }).commandLine !== undefined ||
+    (toolSpecificData as { terminalCommandOutput?: unknown }).terminalCommandOutput !== undefined;
+  if (!looksLikeTerminal) {
+    return undefined;
+  }
+
+  const commandLine = (toolSpecificData as { commandLine?: unknown }).commandLine as
+    | { original?: unknown; toolEdited?: unknown }
+    | undefined;
+  const output = (toolSpecificData as { terminalCommandOutput?: unknown }).terminalCommandOutput as
+    | { text?: unknown; truncated?: unknown }
+    | undefined;
+  const exitCode = coerceExitCode((toolSpecificData as { exitCode?: unknown }).exitCode);
+  const normalizedOutput = normalizeTerminalOutput(output?.text);
+
+  return {
+    toolCallId: typeof (entry as { toolCallId?: unknown }).toolCallId === 'string' ? (entry as { toolCallId: string }).toolCallId : undefined,
+    toolId: typeof (entry as { toolId?: unknown }).toolId === 'string' ? (entry as { toolId: string }).toolId : undefined,
+    terminalCommandId:
+      typeof (toolSpecificData as { terminalCommandId?: unknown }).terminalCommandId === 'string'
+        ? (toolSpecificData as { terminalCommandId: string }).terminalCommandId
+        : undefined,
+    commandLineOriginal:
+      typeof commandLine?.original === 'string' && commandLine.original.trim().length > 0
+        ? commandLine.original.trim()
+        : undefined,
+    commandLineEdited:
+      typeof commandLine?.toolEdited === 'string' && commandLine.toolEdited.trim().length > 0
+        ? commandLine.toolEdited.trim()
+        : undefined,
+    language:
+      typeof (toolSpecificData as { language?: unknown }).language === 'string'
+        ? (toolSpecificData as { language: string }).language
+        : undefined,
+    autoApproveLabel:
+      typeof (toolSpecificData as { autoApproveInfo?: { value?: unknown } }).autoApproveInfo?.value === 'string'
+        ? ((toolSpecificData as { autoApproveInfo: { value: string } }).autoApproveInfo.value)
+        : undefined,
+    terminalCommandUri:
+      typeof (toolSpecificData as { terminalCommandUri?: { scheme?: unknown; path?: unknown } }).terminalCommandUri?.path === 'string'
+        ? (toolSpecificData as { terminalCommandUri: { path: string } }).terminalCommandUri.path
+        : undefined,
+    exitCode,
+    outputText: normalizedOutput.text,
+    outputFormat: normalizedOutput.format,
+    outputTruncated: Boolean(output?.truncated),
+    isComplete: Boolean((entry as { isComplete?: unknown }).isComplete),
+    isConfirmed: coerceIsConfirmed((entry as { isConfirmed?: unknown }).isConfirmed),
+  } satisfies ParsedTerminalInvocation;
+}
+
+function normalizeTerminalOutput(raw: unknown): { text?: string; format: 'text' | 'html' | 'unknown' } {
+  if (typeof raw !== 'string') {
+    return { format: 'unknown' };
+  }
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return { format: 'unknown' };
+  }
+  const format = trimmed.startsWith('<') ? 'html' : 'text';
+  const maxLength = 4000;
+  if (trimmed.length <= maxLength) {
+    return { text: trimmed, format };
+  }
+  return { text: `${trimmed.slice(0, maxLength)}…`, format };
+}
+
+function coerceIsConfirmed(value: unknown): boolean | undefined {
+  if (typeof value === 'boolean') {
+    return value;
+  }
+  if (value && typeof value === 'object') {
+    return true;
+  }
+  return undefined;
+}
+
+function coerceExitCode(value: unknown): number | null | undefined {
+  if (value === null) {
+    return null;
+  }
+  if (typeof value === 'number') {
+    if (Number.isFinite(value)) {
+      return value;
+    }
+    return undefined;
+  }
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (!trimmed) {
+      return undefined;
+    }
+    const parsed = Number.parseInt(trimmed, 10);
+    if (Number.isFinite(parsed)) {
+      return parsed;
+    }
+  }
+  return undefined;
 }

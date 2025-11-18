@@ -1,0 +1,472 @@
+{
+  "version": 3,
+  "responderUsername": "GitHub Copilot",
+  "initialLocation": "panel",
+  "requests": [
+    {
+      "requestId": "request_906114ef-ed8e-4858-8f88-8b76fbf811e7",
+      "timestamp": 1763416207316,
+      "message": {
+        "parts": [
+          {
+            "kind": "agent"
+          },
+          {
+            "kind": "text",
+            "text": " Try Again"
+          }
+        ]
+      },
+      "response": [
+        {
+          "kind": "mcpServersStarting"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; node -e \"const fs=require('fs');const data=JSON.parse(fs.readFileSync('tests/fixtures/copilot-sessions/session-replay-cd-prefix.json','utf8'));for(const req of data.requests){console.log('request response kinds',req.response?.map(r=>r.kind));}\"",
+              "toolEdited": "node -e \"const fs=require('fs');const data=JSON.parse(fs.readFileSync('tests/fixtures/copilot-sessions/session-replay-cd-prefix.json','utf8'));for(const req of data.requests){console.log('request response kinds',req.response?.map(r=>r.kind));}\""
+            },
+            "terminalCommandOutput": {
+              "text": "x3b}\";f9f6e1b7-88a6-410c-85d2-2fd2e96b328drequest response kinds [\n  'thinking',\n  'toolInvocationSerialized',\n  'toolInvocationSerialized',\n  'text'\n]\n",
+              "truncated": false
+            }
+          },
+          "toolCallId": "bb220158-788d-4314-98d0-e0b12977e6dd"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; node -e \"const fs=require('fs');const data=JSON.parse(fs.readFileSync('tests/fixtures/copilot-sessions/session-replay-cd-prefix.json','utf8'));data.requests[0].response.splice(2,0,{kind:'thinking',message:'Assessing git output'});fs.writeFileSync('tests/fixtures/copilot-sessions/session-replay-cd-prefix.json',JSON.stringify(data,null,2));\"",
+              "toolEdited": "node -e \"const fs=require('fs');const data=JSON.parse(fs.readFileSync('tests/fixtures/copilot-sessions/session-replay-cd-prefix.json','utf8'));data.requests[0].response.splice(2,0,{kind:'thinking',message:'Assessing git output'});fs.writeFileSync('tests/fixtures/copilot-sessions/session-replay-cd-prefix.json',JSON.stringify(data,null,2));\""
+            },
+            "terminalCommandOutput": {
+              "text": "fixtures/copilot-sessions/session-replay-cd-prefix.json','utf8'));data.requests[0].response.splice(2,0,{kind:'think\ning',message:'Assessing git output'});fs.writeFileSync('tests/fixtures/copilot-sessions/session-replay-cd-prefix.js\non',JSON.stringify(data,null,2));\"\nileSync('tests/fixtures/copilot-sessions/session-replay-cd-prefix.json',JSON.stringify(data,null,2))\\x3b\";f9f6e1b7-\n88a6-410c-85d2-2fd2e96b328d(base) PS D:\\Projects\\Chat-Hindsight> ",
+              "truncated": false
+            }
+          },
+          "toolCallId": "88335953-8fc9-4dab-8700-63486376024c"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "1c349560-3c44-41cd-b93d-e74710eacd44"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm run test -- tests/integration/insights/live-conversation-report.spec.ts",
+              "toolEdited": "npm run test -- tests/integration/insights/live-conversation-report.spec.ts"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>> chat-hindsight@0.0.0 test                                                                                        </span></div><div><span>> vitest run tests/integration/insights/live-conversation-report.spec.ts                                           </span></div><div><span>                                                                                                                   </span></div><div><span>                                                                                                                   </span></div><div><span></span><span style='color: #000000; background-color: #29b8db; font-weight: bold;'> RUN </span><span> </span><span style='color: #11a8cd;'>v1.6.1</span><span> </span><span style='color: #666666;'>D:/Projects/Chat-Hindsight</span><span>                                                                            </span></div><div><span>                                                                                                                   </span></div><div><span> </span><span style='color: #e5e510;'>❯</span><span> tests/integration/insights/live-conversation-report.spec.ts (2)                                                 </span></div><div><span>   </span><span style='color: #e5e510;'>❯</span><span> live conversation report (2)                                                                                  </span></div><div><span>     </span><span style='color: #0dbc79;'>✓</span><span> summarizes recent failures with markdown output                                                             </span></div><div><span>     </span><span style='color: #cd3131;'>×</span><span> counts commands emitted from cd-prefixed tool invocations                                                   </span></div><div><span>                                                                                                                   </span></div><div><span></span><span style='color: #cd3131;'>⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯</span><span style='color: #000000; background-color: #f14c4c; font-weight: bold;'> Failed Tests 1 </span><span style='color: #cd3131;'>⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯</span></div><div><span></span><span>                                                                                                                   </span></div><div><span></span><span style='color: #000000; background-color: #f14c4c; font-weight: bold;'> FAIL </span><span> tests/integration/insights/live-conversation-report.spec.ts > live conversation report > counts commands emi</span></div><div><span>tted from cd-prefixed tool invocations                                                                             </span></div><div><span></span><span style='color: #f14c4c; font-weight: bold;'>AssertionError</span><span style='color: #cd3131;'>: expected +0 to be 2 // Object.is equality</span><span>                                                          </span></div><div><span>                                                                                                                   </span></div><div><span></span><span style='color: #0dbc79;'>- Expected</span><span>                                                                                                         </span></div><div><span></span><span style='color: #cd3131;'>+ Received</span><span>                                                                                                         </span></div><div><span>                                                                                                                   </span></div><div><span></span><span style='color: #0dbc79;'>- 2</span><span>                                                                                                                </span></div><div><span></span><span style='color: #cd3131;'>+ 0</span><span>                                                                                                                </span></div><div><span>                                                                                                                   </span></div><div><span></span><span style='color: #11a8cd;'> ❯ tests/integration/insights/live-conversation-report.spec.ts:57:42</span><span>                                               </span></div><div><span>    </span><span style='color: #666666;'> 55| </span><span>                                                                                                          </span></div><div><span>    </span><span style='color: #666666;'> 56| </span><span>    </span><span style='color: #2472c8;'>expect</span><span>(report</span><span style='color: #e5e510;'>.</span><span>summary</span><span style='color: #e5e510;'>.</span><span>totalSessions)</span><span style='color: #e5e510;'>.</span><span style='color: #2472c8;'>toBe</span><span>(</span><span style='color: #2472c8;'>1</span><span>)</span><span style='color: #e5e510;'>;</span><span>                                                         </span></div><div><span>    </span><span style='color: #666666;'> 57| </span><span>    </span><span style='color: #2472c8;'>expect</span><span>(report</span><span style='color: #e5e510;'>.</span><span>summary</span><span style='color: #e5e510;'>.</span><span>totalAttempts)</span><span style='color: #e5e510;'>.</span><span style='color: #2472c8;'>toBe</span><span>(</span><span style='color: #2472c8;'>2</span><span>)</span><span style='color: #e5e510;'>;</span><span>                                                         </span></div><div><span>    </span><span style='color: #666666;'>   | </span><span>                                         </span><span style='color: #cd3131;'>^</span><span>                                                                </span></div><div><span>    </span><span style='color: #666666;'> 58| </span><span>    </span><span style='color: #2472c8;'>expect</span><span>(report</span><span style='color: #e5e510;'>.</span><span>summary</span><span style='color: #e5e510;'>.</span><span>totalFailures)</span><span style='color: #e5e510;'>.</span><span style='color: #2472c8;'>toBe</span><span>(</span><span style='color: #2472c8;'>0</span><span>)</span><span style='color: #e5e510;'>;</span><span>                                                         </span></div><div><span>    </span><span style='color: #666666;'> 59| </span><span>    </span><span style='color: #2472c8;'>expect</span><span>(report</span><span style='color: #e5e510;'>.</span><span>sessions[</span><span style='color: #2472c8;'>0</span><span>]</span><span style='color: #e5e510;'>?.</span><span>commandAttempts)</span><span style='color: #e5e510;'>.</span><span style='color: #2472c8;'>toBe</span><span>(</span><span style='color: #2472c8;'>2</span><span>)</span><span style='color: #e5e510;'>;</span><span>                                                  </span></div><div><span>                                                                                                                   </span></div><div><span></span><span style='color: #cd3131;'>⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯</span></div><div><span></span><span>                                                                                                                   </span></div><div><span> Test Files  </span><span style='color: #f14c4c; font-weight: bold;'>1 failed</span><span style='color: #666666;'> (1)</span><span>                                                                                          </span></div><div><span>      Tests  </span><span style='color: #f14c4c; font-weight: bold;'>1 failed</span><span> | </span><span style='color: #23d18b; font-weight: bold;'>1 passed</span><span style='color: #666666;'> (2)</span><span>                                                                               </span></div><div><span>   Start at  16:54:04                                                                                              </span></div><div><span>   Duration  2.97s (transform 739ms, setup 1ms, collect 1.14s, tests 244ms, environment 1ms, prepare 676ms)        </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "bf712f51-95d9-4862-98d4-6bcb9770fc59"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; node -e \"const path=require('path');const {openDatabase, closeDatabase, ingestCopilotSession}=require('./packages/core/dist/index.js');(async()=>{const workspaceRoot=path.resolve('.tmp-db');const fs=require('fs');if(!fs.existsSync(workspaceRoot))fs.mkdirSync(workspaceRoot);const config={workspaceId:'test-workspace',storageNamespace:'test',workspaceRoot};const db=await openDatabase({workspaceRoot});await ingestCopilotSession({sessionPath:path.resolve('tests/fixtures/copilot-sessions/session-replay-cd-prefix.json'),workspaceRoot,config,db});const rows=db.prepare('SELECT request_id, command_lines FROM request_metrics').all();console.log(rows);await closeDatabase(db);})();\"",
+              "toolEdited": "node -e \"const path=require('path');const {openDatabase, closeDatabase, ingestCopilotSession}=require('./packages/core/dist/index.js');(async()=>{const workspaceRoot=path.resolve('.tmp-db');const fs=require('fs');if(!fs.existsSync(workspaceRoot))fs.mkdirSync(workspaceRoot);const config={workspaceId:'test-workspace',storageNamespace:'test',workspaceRoot};const db=await openDatabase({workspaceRoot});await ingestCopilotSession({sessionPath:path.resolve('tests/fixtures/copilot-sessions/session-replay-cd-prefix.json'),workspaceRoot,config,db});const rows=db.prepare('SELECT request_id, command_lines FROM request_metrics').all();console.log(rows);await closeDatabase(db);})();\""
+            },
+            "terminalCommandOutput": {
+              "text": "85d2-2fd2e96b328dfile:///D:/Projects/Chat-Hindsight/packages/core/dist/ingest/sessionIngestor.js:200                   const persistence = config.persistence.sessionSummaries;\n                                           ^\n\nTypeError: Cannot read properties of undefined (reading 'sessionSummaries')\n    at ensureSessionSummaryDestination (file:///D:/Projects/Chat-Hindsight/packages/core/dist/ingest/sessionIngesto\nr.js:200:44)                                                                                                           at ingestCopilotSession (file:///D:/Projects/Chat-Hindsight/packages/core/dist/ingest/sessionIngestor.js:13:11)\n    at [eval]:1:399                                                                                                \nNode.js v22.14.0\n",
+              "truncated": false
+            }
+          },
+          "toolCallId": "7bbddb74-f057-4be5-b8ba-e360c8aa9d28"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; node -e \"const path=require('path');const fs=require('fs');const {openDatabase, closeDatabase, ingestCopilotSession}=require('./packages/core/dist/index.js');const {createTestWorkspaceConfig}=require('./tests/support/testWorkspaceConfig.js');(async()=>{const workspaceRoot=fs.mkdtempSync(path.join(require('os').tmpdir(),'cd-prefix-'));const config=createTestWorkspaceConfig(workspaceRoot);const db=await openDatabase({workspaceRoot});await ingestCopilotSession({sessionPath:path.resolve('tests/fixtures/copilot-sessions/session-replay-cd-prefix.json'),workspaceRoot,config,db});const rows=db.prepare('SELECT request_id, command_lines FROM request_metrics').all();console.log(rows);await closeDatabase(db);})();\"",
+              "toolEdited": "node -e \"const path=require('path');const fs=require('fs');const {openDatabase, closeDatabase, ingestCopilotSession}=require('./packages/core/dist/index.js');const {createTestWorkspaceConfig}=require('./tests/support/testWorkspaceConfig.js');(async()=>{const workspaceRoot=fs.mkdtempSync(path.join(require('os').tmpdir(),'cd-prefix-'));const config=createTestWorkspaceConfig(workspaceRoot);const db=await openDatabase({workspaceRoot});await ingestCopilotSession({sessionPath:path.resolve('tests/fixtures/copilot-sessions/session-replay-cd-prefix.json'),workspaceRoot,config,db});const rows=db.prepare('SELECT request_id, command_lines FROM request_metrics').all();console.log(rows);await closeDatabase(db);})();\""
+            },
+            "terminalCommandOutput": {
+              "text": "a6-410c-85d2-2fd2e96b328dnode:internal/modules/cjs/loader:1228\n  throw err;\n  ^\n\nError: Cannot find module './tests/support/testWorkspaceConfig.js'\nRequire stack:\n- D:\\Projects\\Chat-Hindsight\\[eval]\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1225:15)\n    at Function._load (node:internal/modules/cjs/loader:1055:27)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Module.require (node:internal/modules/cjs/loader:1311:12)\n    at require (node:internal/modules/helpers:136:16)\n    at [eval]:1:184\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:449:12\n    at [eval]-wrapper:6:24 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [ 'D:\\\\Projects\\\\Chat-Hindsight\\\\[eval]' ]\n}\n\nNode.js v22.14.0\n",
+              "truncated": false
+            }
+          },
+          "toolCallId": "b2aed303-4a29-4939-9df0-f4330305e890"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npx tsx -e \"import path from 'node:path';import { mkdtempSync } from 'node:fs';import { tmpdir } from 'node:os';import fs from 'node:fs/promises';import { openDatabase, closeDatabase, ingestCopilotSession } from './packages/core/src/index.ts';import { createTestWorkspaceConfig } from './tests/support/testWorkspaceConfig.ts';(async()=>{const workspaceRoot=mkdtempSync(path.join(tmpdir(),'cd-prefix-'));const config=createTestWorkspaceConfig(workspaceRoot);const db=await openDatabase({workspaceRoot});await ingestCopilotSession({sessionPath:path.resolve('tests/fixtures/copilot-sessions/session-replay-cd-prefix.json'),workspaceRoot,config,db});const rows=db.prepare('SELECT request_id, command_lines FROM request_metrics').all();console.log(rows);await closeDatabase(db);await fs.rm(workspaceRoot,{recursive:true,force:true});})();\"",
+              "toolEdited": "npx tsx -e \"import path from 'node:path';import { mkdtempSync } from 'node:fs';import { tmpdir } from 'node:os';import fs from 'node:fs/promises';import { openDatabase, closeDatabase, ingestCopilotSession } from './packages/core/src/index.ts';import { createTestWorkspaceConfig } from './tests/support/testWorkspaceConfig.ts';(async()=>{const workspaceRoot=mkdtempSync(path.join(tmpdir(),'cd-prefix-'));const config=createTestWorkspaceConfig(workspaceRoot);const db=await openDatabase({workspaceRoot});await ingestCopilotSession({sessionPath:path.resolve('tests/fixtures/copilot-sessions/session-replay-cd-prefix.json'),workspaceRoot,config,db});const rows=db.prepare('SELECT request_id, command_lines FROM request_metrics').all();console.log(rows);await closeDatabase(db);await fs.rm(workspaceRoot,{recursive:true,force:true});})();\""
+            },
+            "terminalCommandOutput": {
+              "text": "e(db);await fs.rm(workspaceRoot,{recursive:true,force:true});})();\"                                                [\n  {\n    request_id: 'request_cd_prefix',\n    command_lines: '[\"cd d:\\\\\\\\Projects\\\\\\\\Chat-Hindsight; git status -sb\",\"cd d:\\\\\\\\Projects\\\\\\\\Chat-Hindsight && \nnpm run build\"]'\n  }\n]\n",
+              "truncated": false
+            }
+          },
+          "toolCallId": "761c735c-3ddf-4277-bd33-f0dee4270493"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npx tsx -e \"import { deriveCommandSignature } from './packages/core/src/telemetry/requestMetricsRecorder.ts';const lines=['cd d:/Projects/Chat-Hindsight; git status -sb','cd d:/Projects/Chat-Hindsight && npm run build'];for(const line of lines){console.log(line, '->', deriveCommandSignature(line));}\"",
+              "toolEdited": "npx tsx -e \"import { deriveCommandSignature } from './packages/core/src/telemetry/requestMetricsRecorder.ts';const lines=['cd d:/Projects/Chat-Hindsight; git status -sb','cd d:/Projects/Chat-Hindsight && npm run build'];for(const line of lines){console.log(line, '->', deriveCommandSignature(line));}\""
+            },
+            "terminalCommandOutput": {
+              "text": "cd d:/Projects/Chat-Hindsight; git status -sb -> \ncd d:/Projects/Chat-Hindsight && npm run build -> \n",
+              "truncated": false
+            }
+          },
+          "toolCallId": "ddac13d3-c34e-469f-9cfc-66e3b025cede"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "2e545265-83b9-4141-af36-73ba2134cbad"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npx tsx -e \"import { deriveCommandSignature } from './packages/core/src/telemetry/requestMetricsRecorder.ts';const lines=['cd d:/Projects/Chat-Hindsight; git status -sb','cd d:/Projects/Chat-Hindsight && npm run build'];for(const line of lines){console.log(line, '->', deriveCommandSignature(line));}\"",
+              "toolEdited": "npx tsx -e \"import { deriveCommandSignature } from './packages/core/src/telemetry/requestMetricsRecorder.ts';const lines=['cd d:/Projects/Chat-Hindsight; git status -sb','cd d:/Projects/Chat-Hindsight && npm run build'];for(const line of lines){console.log(line, '->', deriveCommandSignature(line));}\""
+            },
+            "terminalCommandOutput": {
+              "text": "cd d:/Projects/Chat-Hindsight; git status -sb -> git status -sb\ncd d:/Projects/Chat-Hindsight && npm run build -> npm run build\n",
+              "truncated": false
+            }
+          },
+          "toolCallId": "a6c6650a-24ad-4a81-aba9-460ca174db1c"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm run test -- tests/integration/insights/live-conversation-report.spec.ts",
+              "toolEdited": "npm run test -- tests/integration/insights/live-conversation-report.spec.ts"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>> chat-hindsight@0.0.0 test                                                                                        </span></div><div><span>> vitest run tests/integration/insights/live-conversation-report.spec.ts                                           </span></div><div><span>                                                                                                                   </span></div><div><span>                                                                                                                   </span></div><div><span></span><span style='color: #000000; background-color: #29b8db; font-weight: bold;'> RUN </span><span> </span><span style='color: #11a8cd;'>v1.6.1</span><span> </span><span style='color: #666666;'>D:/Projects/Chat-Hindsight</span><span>                                                                            </span></div><div><span>                                                                                                                   </span></div><div><span> </span><span style='color: #e5e510;'>❯</span><span> tests/integration/insights/live-conversation-report.spec.ts (2)                                                 </span></div><div><span>   </span><span style='color: #e5e510;'>❯</span><span> live conversation report (2)                                                                                  </span></div><div><span>     </span><span style='color: #0dbc79;'>✓</span><span> summarizes recent failures with markdown output                                                             </span></div><div><span>     </span><span style='color: #cd3131;'>×</span><span> counts commands emitted from cd-prefixed tool invocations                                                   </span></div><div><span>                                                                                                                   </span></div><div><span></span><span style='color: #cd3131;'>⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯</span><span style='color: #000000; background-color: #f14c4c; font-weight: bold;'> Failed Tests 1 </span><span style='color: #cd3131;'>⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯</span></div><div><span></span><span>                                                                                                                   </span></div><div><span></span><span style='color: #000000; background-color: #f14c4c; font-weight: bold;'> FAIL </span><span> tests/integration/insights/live-conversation-report.spec.ts > live conversation report > counts commands emi</span></div><div><span>tted from cd-prefixed tool invocations                                                                             </span></div><div><span></span><span style='color: #f14c4c; font-weight: bold;'>AssertionError</span><span style='color: #cd3131;'>: expected [ { …(8) }, { …(8) } ] to have a length of +0 but got 2</span><span>                                   </span></div><div><span>                                                                                                                   </span></div><div><span></span><span style='color: #0dbc79;'>- Expected</span><span>                                                                                                         </span></div><div><span></span><span style='color: #cd3131;'>+ Received</span><span>                                                                                                         </span></div><div><span>                                                                                                                   </span></div><div><span></span><span style='color: #0dbc79;'>- 0</span><span>                                                                                                                </span></div><div><span></span><span style='color: #cd3131;'>+ 2</span><span>                                                                                                                </span></div><div><span>                                                                                                                   </span></div><div><span></span><span style='color: #11a8cd;'> ❯ tests/integration/insights/live-conversation-report.spec.ts:61:52</span><span>                                               </span></div><div><span>    </span><span style='color: #666666;'> 59| </span><span>    </span><span style='color: #2472c8;'>expect</span><span>(report</span><span style='color: #e5e510;'>.</span><span>sessions[</span><span style='color: #2472c8;'>0</span><span>]</span><span style='color: #e5e510;'>?.</span><span>commandAttempts)</span><span style='color: #e5e510;'>.</span><span style='color: #2472c8;'>toBe</span><span>(</span><span style='color: #2472c8;'>2</span><span>)</span><span style='color: #e5e510;'>;</span><span>                                                  </span></div><div><span>    </span><span style='color: #666666;'> 60| </span><span>    </span><span style='color: #2472c8;'>expect</span><span>(report</span><span style='color: #e5e510;'>.</span><span>sessions[</span><span style='color: #2472c8;'>0</span><span>]</span><span style='color: #e5e510;'>?.</span><span>commandFailures)</span><span style='color: #e5e510;'>.</span><span style='color: #2472c8;'>toBe</span><span>(</span><span style='color: #2472c8;'>0</span><span>)</span><span style='color: #e5e510;'>;</span><span>                                                  </span></div><div><span>    </span><span style='color: #666666;'> 61| </span><span>    </span><span style='color: #2472c8;'>expect</span><span>(report</span><span style='color: #e5e510;'>.</span><span>sessions[</span><span style='color: #2472c8;'>0</span><span>]</span><span style='color: #e5e510;'>?.</span><span>topFailingCommands)</span><span style='color: #e5e510;'>.</span><span style='color: #2472c8;'>toHaveLength</span><span>(</span><span style='color: #2472c8;'>0</span><span>)</span><span style='color: #e5e510;'>;</span><span>                                       </span></div><div><span>    </span><span style='color: #666666;'>   | </span><span>                                                   </span><span style='color: #cd3131;'>^</span><span>                                                      </span></div><div><span>    </span><span style='color: #666666;'> 62| </span><span>  })</span><span style='color: #e5e510;'>;</span><span>                                                                                                     </span></div><div><span>    </span><span style='color: #666666;'> 63| </span><span>})</span><span style='color: #e5e510;'>;</span><span>                                                                                                       </span></div><div><span>                                                                                                                   </span></div><div><span></span><span style='color: #cd3131;'>⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯</span></div><div><span></span><span>                                                                                                                   </span></div><div><span> Test Files  </span><span style='color: #f14c4c; font-weight: bold;'>1 failed</span><span style='color: #666666;'> (1)</span><span>                                                                                          </span></div><div><span>      Tests  </span><span style='color: #f14c4c; font-weight: bold;'>1 failed</span><span> | </span><span style='color: #23d18b; font-weight: bold;'>1 passed</span><span style='color: #666666;'> (2)</span><span>                                                                               </span></div><div><span>   Start at  17:18:45                                                                                              </span></div><div><span>   Duration  2.80s (transform 665ms, setup 0ms, collect 1.06s, tests 225ms, environment 1ms, prepare 612ms)        </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "4ac6c3c7-f2e3-48d9-8466-e422e511c15d"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "35106a22-8272-4cb7-ac0c-176db84b93e1"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm run test -- tests/integration/insights/live-conversation-report.spec.ts",
+              "toolEdited": "npm run test -- tests/integration/insights/live-conversation-report.spec.ts"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>> chat-hindsight@0.0.0 test                                                                                        </span></div><div><span>> vitest run tests/integration/insights/live-conversation-report.spec.ts                                           </span></div><div><span>                                                                                                                   </span></div><div><span>                                                                                                                   </span></div><div><span></span><span style='color: #000000; background-color: #29b8db; font-weight: bold;'> RUN </span><span> </span><span style='color: #11a8cd;'>v1.6.1</span><span> </span><span style='color: #666666;'>D:/Projects/Chat-Hindsight</span><span>                                                                            </span></div><div><span>                                                                                                                   </span></div><div><span> </span><span style='color: #0dbc79;'>✓</span><span> tests/integration/insights/live-conversation-report.spec.ts (2)                                                 </span></div><div><span>   </span><span style='color: #0dbc79;'>✓</span><span> live conversation report (2)                                                                                  </span></div><div><span>     </span><span style='color: #0dbc79;'>✓</span><span> summarizes recent failures with markdown output                                                             </span></div><div><span>     </span><span style='color: #0dbc79;'>✓</span><span> counts commands emitted from cd-prefixed tool invocations                                                   </span></div><div><span>                                                                                                                   </span></div><div><span> Test Files  </span><span style='color: #23d18b; font-weight: bold;'>1 passed</span><span style='color: #666666;'> (1)</span><span>                                                                                          </span></div><div><span>      Tests  </span><span style='color: #23d18b; font-weight: bold;'>2 passed</span><span style='color: #666666;'> (2)</span><span>                                                                                          </span></div><div><span>   Start at  17:19:19                                                                                              </span></div><div><span>   Duration  2.75s (transform 587ms, setup 0ms, collect 905ms, tests 161ms, environment 1ms, prepare 657ms)        </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "8dc7d6f9-013c-408b-bd12-17654d5592f9"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npx tsx AI-Agent-Workspace/tmp/command-count-proof.ts > AI-Agent-Workspace/tmp/command-proof-output.json",
+              "toolEdited": "npx tsx AI-Agent-Workspace/tmp/command-count-proof.ts > AI-Agent-Workspace/tmp/command-proof-output.json"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "1aecc19f-5347-48b0-a2d4-4c4e7ba40eaf"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; Remove-Item -Force -Recurse .chat-hindsight\\cache.db",
+              "toolEdited": "Remove-Item -Force -Recurse .chat-hindsight\\cache.db"
+            },
+            "terminalCommandOutput": {
+              "text": "",
+              "truncated": false
+            }
+          },
+          "toolCallId": "d83888ee-866b-4035-bead-9be69e2aeea7"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; $env:CHAT_HINDSIGHT_AUTOSHUTDOWN_MS='30000'; npm run watch:ingest",
+              "toolEdited": "$env:CHAT_HINDSIGHT_AUTOSHUTDOWN_MS='30000'; npm run watch:ingest"
+            }
+          },
+          "toolCallId": "428b2590-0362-49fb-94ad-87d202be1afb"
+        }
+      ],
+      "todoSnapshots": []
+    }
+  ],
+  "sessionId": "session-missing-module",
+  "creationDate": 1763340863235,
+  "lastMessageDate": 1763416207316,
+  "customTitle": "session-missing-module"
+}

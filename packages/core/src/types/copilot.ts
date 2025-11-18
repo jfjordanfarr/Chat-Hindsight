@@ -10,6 +10,23 @@ export interface ParsedPromptTurn {
   variableKinds: string[];
 }
 
+export interface ParsedTerminalInvocation {
+  toolCallId?: string;
+  toolId?: string;
+  terminalCommandId?: string;
+  commandLineOriginal?: string;
+  commandLineEdited?: string;
+  language?: string;
+  autoApproveLabel?: string;
+  terminalCommandUri?: string;
+  exitCode?: number | null;
+  outputText?: string;
+  outputFormat?: 'text' | 'html' | 'unknown';
+  outputTruncated?: boolean;
+  isComplete?: boolean;
+  isConfirmed?: boolean;
+}
+
 export interface ParsedRequestMetric {
   requestId: string;
   turnIndex: number;
@@ -21,6 +38,8 @@ export interface ParsedRequestMetric {
   toolNames: string[];
   todoSnapshotCount: number;
   commandLines: string[];
+  terminalInvocations: ParsedTerminalInvocation[];
+  undoStopCount: number;
 }
 
 export interface ParsedCopilotSession {

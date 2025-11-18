@@ -4,7 +4,7 @@ import { RequestMetricsRepository } from '../repositories/requestMetricsReposito
 import { PromptTurnRepository } from '../repositories/promptTurnRepository.js';
 import type { PromptTurnRecord } from '../repositories/promptTurnRepository.js';
 import { InsightRepository, type InsightRecord } from '../repositories/insightRepository.js';
-import { deriveCommandSignature, detectFailureReasons, extractCommandTexts } from '../telemetry/requestMetricsRecorder.js';
+import { deriveCommandSignature, extractCommandTexts } from '../telemetry/requestMetricsRecorder.js';
 
 export interface GenerateLiveConversationReportOptions {
   db: Database.Database;
@@ -154,11 +154,9 @@ export function generateLiveConversationReport(options: GenerateLiveConversation
     const promptMap = promptsBySession.get(metric.sessionId);
     if (!promptMap) continue;
     const userTurn = promptMap.get(metric.turnIndex);
-    const copilotTurn = promptMap.get(metric.turnIndex + 1);
-    const responseText = copilotTurn?.text ?? '';
-    const failureReasons = detectFailureReasons(metric.responseKindCounts, responseText);
+    const failureReasons = metric.failureReasons ?? [];
     const isFailure = failureReasons.length > 0;
-    const timestamp = userTurn?.timestamp ?? copilotTurn?.timestamp ?? metric.createdAt;
+    const timestamp = userTurn?.timestamp ?? metric.createdAt;
     const commandCandidates = collectCommandCandidates(userTurn?.text ?? '', metric.commandLines ?? []);
     if (commandCandidates.length === 0) {
       continue;

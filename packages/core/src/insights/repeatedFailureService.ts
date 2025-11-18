@@ -10,7 +10,7 @@ import {
   type InsightRecord,
   type InsightEvidence,
 } from '../repositories/insightRepository.js';
-import { deriveCommandSignature, detectFailureReasons } from '../telemetry/requestMetricsRecorder.js';
+import { deriveCommandSignature } from '../telemetry/requestMetricsRecorder.js';
 
 export interface EvaluateRepeatedFailureOptions {
   db: Database.Database;
@@ -60,12 +60,10 @@ function buildFailureEvents(
     if (!perSession) continue;
     const userTurn = perSession.get(metric.turnIndex);
     if (!userTurn) continue;
-    const copilotTurn = perSession.get(metric.turnIndex + 1);
     const commandText = (userTurn.text ?? '').trim();
     const commandSignature = deriveCommandSignature(commandText);
     if (!commandSignature) continue;
-    const responseText = copilotTurn?.text ?? '';
-    const reasons = detectFailureReasons(metric.responseKindCounts, responseText);
+    const reasons = metric.failureReasons ?? [];
     if (reasons.length === 0) continue;
 
     events.push({

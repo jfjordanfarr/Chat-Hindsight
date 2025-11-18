@@ -1,0 +1,2403 @@
+{
+  "version": 3,
+  "responderUsername": "GitHub Copilot",
+  "initialLocation": "panel",
+  "requests": [
+    {
+      "requestId": "request_791ca0ea-3f32-4148-bd36-f4b64725c660",
+      "timestamp": 1763398007603,
+      "message": {
+        "parts": [
+          {
+            "kind": "text",
+            "text": "```\r\n *  Executing task: d:\\Projects\\Chat-Hindsight\\node_modules\\.bin\\tsc.cmd -b d:\\Projects\\Chat-Hindsight\\packages\\vscode-extension\\tsconfig.json \r\n\r\npackages/core/src/server/routes/viewsRoutes.ts:52:9 - error TS2322: Type 'string | undefined' is not \r\nassignable to type 'string'.\r\n  Type 'undefined' is not assignable to type 'string'.\r\n\r\n52         name: typeof body.name === 'string' ? body.name : undefined,\r\n           ~~~~\r\n\r\n  packages/core/src/views/viewDefinitionStore.ts:19:3\r\n    19   name: z.string().min(1, 'name is required'),\r\n         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    The expected type comes from property 'name' which is declared here on type '{ name: string; focus: \"instructions\" | \"alerts\" | \"chronology\" | \"research\"; windowRadius: number; outputFormat: \"markdown\" | \"json\"; id?: string | undefined; destination?: string | undefined; persist?: boolean | undefined; redactRules?: string[] | undefined; }'\r\n\r\npackages/core/src/server/routes/viewsRoutes.ts:53:9 - error TS2322: Type 'unknown' is not assignable \r\nto type '\"instructions\" | \"alerts\" | \"chronology\" | \"research\"'.\r\n\r\n53         focus: body.focus,\r\n           ~~~~~\r\n\r\n  packages/core/src/views/viewDefinitionStore.ts:20:3\r\n    20   focus: z.enum(VIEW_FOCUS_VALUES),\r\n         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    The expected type comes from property 'focus' which is declared here on type '{ name: string; focus: \"instructions\" | \"alerts\" | \"chronology\" | \"research\"; windowRadius: number; outputFormat: \"markdown\" | \"json\"; id?: string | undefined; destination?: string | undefined; persist?: boolean | undefined; redactRules?: string[] | undefined; }'\r\n\r\npackages/core/src/server/routes/viewsRoutes.ts:54:9 - error TS2322: Type 'number | undefined' is not \r\nassignable to type 'number'.\r\n  Type 'undefined' is not assignable to type 'number'.\r\n\r\n54         windowRadius: body.windowRadius as number | undefined,\r\n           ~~~~~~~~~~~~\r\n\r\n  packages/core/src/views/viewDefinitionStore.ts:21:3\r\n    21   windowRadius: z.number().int().min(0).max(WINDOW_RADIUS_MAX).default(1),\r\n         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    The expected type comes from property 'windowRadius' which is declared here on type '{ name: string; focus: \"instructions\" | \"alerts\" | \"chronology\" | \"research\"; windowRadius: number; outputFormat: \"markdown\" | \"json\"; id?: string | undefined; destination?: string | undefined; persist?: boolean | \r\nundefined; redactRules?: string[] | undefined; }'\r\n\r\npackages/core/src/server/routes/viewsRoutes.ts:55:9 - error TS2322: Type 'unknown' is not assignable \r\nto type '\"markdown\" | \"json\"'.\r\n\r\n55         outputFormat: body.outputFormat,\r\n           ~~~~~~~~~~~~\r\n\r\n  packages/core/src/views/viewDefinitionStore.ts:22:3\r\n    22   outputFormat: z.enum(VIEW_OUTPUT_VALUES).default('markdown'),\r\n         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    The expected type comes from property 'outputFormat' which is declared here on type '{ name: string; focus: \"instructions\" | \"alerts\" | \"chronology\" | \"research\"; windowRadius: number; outputFormat: \"markdown\" | \"json\"; id?: string | undefined; destination?: string | undefined; persist?: boolean | \r\nundefined; redactRules?: string[] | undefined; }'\r\n\r\n\r\nFound 4 errors.\r\n\r\n\r\n *  The terminal process \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command d:\\Projects\\Chat-Hindsight\\node_modules\\.bin\\tsc.cmd -b d:\\Projects\\Chat-Hindsight\\packages\\vscode-extension\\tsconfig.json\" terminated with exit code: 1. \r\n *  Terminal will be reused by tasks, press any key to close it. \r\n```\r\n\r\nI can't seem to raise the extension yet. More importantly, however, it is _imperative_ that you figure out how to automate and test this yourself. Recall from yesterday's dev day chat that we put nontrivial "
+          },
+          {
+            "kind": "dynamic",
+            "text": "#file:research.md"
+          },
+          {
+            "kind": "text",
+            "text": " into determining how best to attempt this."
+          }
+        ]
+      },
+      "response": [
+        {
+          "kind": "mcpServersStarting"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "manage_todo_list"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Manage and track todo items for task planning\"",
+          "pastTenseMessage": {
+            "value": "Created 2 todos",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "todoList"
+          },
+          "toolCallId": "ed8368a8-d16b-43b4-8868-d2e881f6d740"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "7f954e0c-86fb-456b-b89c-b850a6fa4e89"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "486f0cd8-9496-42b5-8c0b-4e3ad8d2c290"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm install",
+              "toolEdited": "npm install"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>added 30 packages, and audited 332 packages in 3s                                                                                                  </span></div><div><span>                                                                                                                                                   </span></div><div><span>70 packages are looking for funding                                                                                                                </span></div><div><span>  run `npm fund` for details                                                                                                                       </span></div><div><span>                                                                                                                                                   </span></div><div><span>4 </span><span style='color: #f5f543; font-weight: bold;'>moderate</span><span> severity vulnerabilities                                                                                                                </span></div><div><span>                                                                                                                                                   </span></div><div><span>To address all issues (including breaking changes), run:                                                                                           </span></div><div><span>  npm audit fix --force                                                                                                                            </span></div><div><span>                                                                                                                                                   </span></div><div><span>Run `npm audit` for details.                                                                                                                       </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "7aa62aa2-2a40-47cf-bfe5-18c87dcfe17c"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_createFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Creating [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/runTests.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/runTests.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/test/runTests.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Created [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/runTests.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/runTests.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/test/runTests.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "b28ea732-4042-44e3-964f-4954276fea1f"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_createFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Creating [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Created [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "2f469eb9-4828-46ac-b84e-36331b59574f"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "66413fad-117a-496b-883d-a013d9552161"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_createFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Creating [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Created [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "01e4fd69-b0f0-43b3-9c62-c47226a028d8"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "21390c34-64b3-43c3-99ae-ca2573720f1d"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npx tsc -b packages/vscode-extension/tsconfig.json",
+              "toolEdited": "npx tsc -b packages/vscode-extension/tsconfig.json"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>e '{ focus: \"instructions\" | \"alerts\" | \"chronology\" | \"researc</span></div><div><span>h\"; windowRadius: number; outputFormat: \"markdown\" | \"json\"; name: string; destination?: string | undefined; id?: string | undefined; persist?: boo</span></div><div><span>lean | undefined; redactRules?: string[] | undefined; } | undefined' is not assignable to parameter of type '{ focus: \"instructions\" | \"alerts\" | \"</span></div><div><span>chronology\" | \"research\"; windowRadius: number; outputFormat: \"markdown\" | \"json\"; name: string; destination?: string | undefined; id?: string | un</span></div><div><span>defined; persist?: boolean | undefined; redactRules?: string[] | undefined; }'.                                                                    </span></div><div><span>  Type 'undefined' is not assignable to type '{ focus: \"instructions\" | \"alerts\" | \"chronology\" | \"research\"; windowRadius: number; outputFormat: \"</span></div><div><span>markdown\" | \"json\"; name: string; destination?: string | undefined; id?: string | undefined; persist?: boolean | undefined; redactRules?: string[] </span></div><div><span>| undefined; }'.                                                                                                                                   </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #000000; background-color: #e5e5e5;'>56</span><span>       const record = store.upsert(parsed.value);                                                                                                </span></div><div><span></span><span style='color: #000000; background-color: #e5e5e5;'>  </span><span> </span><span style='color: #f14c4c;'>                                  ~~~~~~~~~~~~</span><span>                                                                                                  </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #29b8db;'>packages/core/src/server/routes/viewsRoutes.ts</span><span>:</span><span style='color: #f5f543;'>205</span><span>:</span><span style='color: #f5f543;'>21</span><span> - </span><span style='color: #f14c4c;'>error</span><span style='color: #666666;'> TS2304: </span><span>Cannot find name 'ViewOutputFormat'.                                         </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #000000; background-color: #e5e5e5;'>205</span><span>   let outputFormat: ViewOutputFormat | undefined;                                                                                              </span></div><div><span></span><span style='color: #000000; background-color: #e5e5e5;'>   </span><span> </span><span style='color: #f14c4c;'>                    ~~~~~~~~~~~~~~~~</span><span>                                                                                                           </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #29b8db;'>packages/core/src/server/routes/viewsRoutes.ts</span><span>:</span><span style='color: #f5f543;'>235</span><span>:</span><span style='color: #f5f543;'>7</span><span> - </span><span style='color: #f14c4c;'>error</span><span style='color: #666666;'> TS2322: </span><span>Type 'number | undefined' is not assignable to type 'number'.                 </span></div><div><span>  Type 'undefined' is not assignable to type 'number'.                                                                                             </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #000000; background-color: #e5e5e5;'>235</span><span>       windowRadius,                                                                                                                            </span></div><div><span></span><span style='color: #000000; background-color: #e5e5e5;'>   </span><span> </span><span style='color: #f14c4c;'>      ~~~~~~~~~~~~</span><span>                                                                                                                             </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #29b8db;'>packages/core/src/server/routes/viewsRoutes.ts</span><span>:</span><span style='color: #f5f543;'>244</span><span>:</span><span style='color: #f5f543;'>48</span><span> - </span><span style='color: #f14c4c;'>error</span><span style='color: #666666;'> TS2304: </span><span>Cannot find name 'ViewFocus'.                                                </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #000000; background-color: #e5e5e5;'>244</span><span> function isViewFocus(value: unknown): value is ViewFocus {                                                                                     </span></div><div><span></span><span style='color: #000000; background-color: #e5e5e5;'>   </span><span> </span><span style='color: #f14c4c;'>                                               ~~~~~~~~~</span><span>                                                                                       </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #29b8db;'>packages/core/src/server/routes/viewsRoutes.ts</span><span>:</span><span style='color: #f5f543;'>248</span><span>:</span><span style='color: #f5f543;'>49</span><span> - </span><span style='color: #f14c4c;'>error</span><span style='color: #666666;'> TS2304: </span><span>Cannot find name 'ViewOutputFormat'.                                         </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #000000; background-color: #e5e5e5;'>248</span><span> function isViewOutput(value: unknown): value is ViewOutputFormat {                                                                             </span></div><div><span></span><span style='color: #000000; background-color: #e5e5e5;'>   </span><span> </span><span style='color: #f14c4c;'>                                                ~~~~~~~~~~~~~~~~</span><span>                                                                               </span></div><div><span>                                                                                                                                                   </span></div><div><span>                                                                                                                                                   </span></div><div><span>Found 5 errors.                                                                                                                                    </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "74b7551f-719f-4c86-b0c4-570faf44d6d5"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "28cec4dd-13eb-4119-8074-a4b02ec2c448"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "bd7e27f2-acb9-4ce2-a104-a7dc85cb30c3"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npx tsc -b packages/vscode-extension/tsconfig.json",
+              "toolEdited": "npx tsc -b packages/vscode-extension/tsconfig.json"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span> type '{ focus: \"instructions\" | \"alerts\" | \"chronology\" | \"researc</span></div><div><span>h\"; windowRadius: number; outputFormat: \"markdown\" | \"json\"; name: string; destination?: string | undefined; id?: string | undefined; persist?: boo</span></div><div><span>lean | undefined; redactRules?: string[] | undefined; } | undefined' is not assignable to parameter of type '{ focus: \"instructions\" | \"alerts\" | \"</span></div><div><span>chronology\" | \"research\"; windowRadius: number; outputFormat: \"markdown\" | \"json\"; name: string; destination?: string | undefined; id?: string | un</span></div><div><span>defined; persist?: boolean | undefined; redactRules?: string[] | undefined; }'.                                                                    </span></div><div><span>  Type 'undefined' is not assignable to type '{ focus: \"instructions\" | \"alerts\" | \"chronology\" | \"research\"; windowRadius: number; outputFormat: \"</span></div><div><span>markdown\" | \"json\"; name: string; destination?: string | undefined; id?: string | undefined; persist?: boolean | undefined; redactRules?: string[] </span></div><div><span>| undefined; }'.                                                                                                                                   </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #000000; background-color: #e5e5e5;'>56</span><span>       const record = store.upsert(parsed.value);                                                                                                </span></div><div><span></span><span style='color: #000000; background-color: #e5e5e5;'>  </span><span> </span><span style='color: #f14c4c;'>                                  ~~~~~~~~~~~~</span><span>                                                                                                  </span></div><div><span>                                                                                                                                                   </span></div><div><span>                                                                                                                                                   </span></div><div><span>Found 1 error.                                                                                                                                     </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "105348b0-b17d-4d79-a659-6a902257a153"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "fb0f88ea-47b0-4c02-b412-66098612771b"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npx tsc -b packages/vscode-extension/tsconfig.json",
+              "toolEdited": "npx tsc -b packages/vscode-extension/tsconfig.json"
+            },
+            "terminalCommandOutput": {
+              "text": "",
+              "truncated": false
+            }
+          },
+          "toolCallId": "5cb244a2-4217-4449-bddf-30ec3559b6e7"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm run test:extension",
+              "toolEdited": "npm run test:extension"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>> chat-hindsight@0.0.0 test:extension                                                                                                              </span></div><div><span>> tsx packages/vscode-extension/test/runTests.ts                                                                                                   </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Validated version: 1.106.0                                                                                                                       </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Found at https://update.code.visualstudio.com/1.106.0/win32-x64-archive/stable?released=true                                                     </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Downloaded VS Code into D:\\Projects\\Chat-Hindsight\\.vscode-test\\vscode-win32-x64-archive-1.106.0                                                 </span></div><div><span>Failed to run VS Code extension tests: Error: Failed to install VS Code extension GitHub.copilot                                                   </span></div><div><span>    at installMarketplaceExtension </span><span style='color: #666666;'>(D:\\Projects\\Chat-Hindsight\\</span><span>packages\\vscode-extension\\test\\runTests.ts:56:11</span><span style='color: #666666;'>)</span><span>                                   </span></div><div><span>    at main </span><span style='color: #666666;'>(D:\\Projects\\Chat-Hindsight\\</span><span>packages\\vscode-extension\\test\\runTests.ts:24:5</span><span style='color: #666666;'>)</span><span>                                                           </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "5ac5d183-0cef-441e-9716-f363047737cb"
+        },
+        {
+          "kind": "elicitation"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "9fa31ae0-2cfd-4605-a942-14e44f699996"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm run test:extension",
+              "toolEdited": "npm run test:extension"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>> chat-hindsight@0.0.0 test:extension                                                                                                              </span></div><div><span>> tsx packages/vscode-extension/test/runTests.ts                                                                                                   </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Validated version: 1.106.0                                                                                                                       </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Found existing install in D:\\Projects\\Chat-Hindsight\\.vscode-test\\vscode-win32-x64-archive-1.106.0                                               </span></div><div><span>Warning: Unable to install GitHub.copilot. Continuing without it.                                                                                  </span></div><div><span>Warning: Unable to install GitHub.copilot-chat. Continuing without it.                                                                             </span></div><div><span>                                                                                                                                                   </span></div><div><span>[main 2025-11-17T16:55:07.967Z] update#setState disabled                                                                                           </span></div><div><span>[main 2025-11-17T16:55:07.969Z] update#ctor - updates are disabled by the environment                                                              </span></div><div><span>[main 2025-11-17T16:55:08.292Z] Error: Error mutex already exists                                                                                  </span></div><div><span>    at Tu.S (file:///D:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/main.js:128:18405)                 </span></div><div><span>ChatSessionStore: Migrating 0 chat sessions from storage service to file system                                                                    </span></div><div><span>Started local extension host with pid 168792.                                                                                                      </span></div><div><span>Started initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vscode</span></div><div><span>-tests-AR2HfF/extensions                                                                                                                           </span></div><div><span>MCP Registry configured: https://api.mcp.github.com                                                                                                </span></div><div><span>Completed initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vsco</span></div><div><span>de-tests-AR2HfF/extensions                                                                                                                         </span></div><div><span>Loading development extension at d:\\Projects\\Chat-Hindsight\\packages\\vscode-extension                                                              </span></div><div><span>Settings Sync: Account status changed from uninitialized to unavailable                                                                            </span></div><div><span>[DefaultAccount] Failed to create default account for provider: github Timed out waiting for authentication provider 'github' to register.         </span></div><div><span>Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'd:\\Projects\\Chat-Hindsight\\packages\\vscode-extension\\test\\suite\\index' imported from d:\\Projects\\</span></div><div><span>Chat-Hindsight\\.vscode-test\\vscode-win32-x64-archive-1.106.0\\resources\\app\\out\\vs\\workbench\\api\\node\\extensionHostProcess.js                       </span></div><div><span>Did you mean to import \"file:///d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js\"?                                         </span></div><div><span>    at finalizeResolution (node:internal/modules/esm/resolve:278:11)                                                                               </span></div><div><span>    at moduleResolve (node:internal/modules/esm/resolve:871:10)                                                                                    </span></div><div><span>    at defaultResolve (node:internal/modules/esm/resolve:995:11)                                                                                   </span></div><div><span>    at nextResolve (node:internal/modules/esm/hooks:748:28)                                                                                        </span></div><div><span>    at resolve (data:text/javascript;base64,CglleHBvcnQgYXN5bmMgZnVuY3Rpb24gcmVzb2x2ZShzcGVjaWZpZXIsIGNvbnRleHQsIG5leHRSZXNvbHZlKSB7CgkJaWYgKHNwZWN</span></div><div><span>pZmllciA9PT0gJ2ZzJykgewoJCQlyZXR1cm4gewoJCQkJZm9ybWF0OiAnYnVpbHRpbicsCgkJCQlzaG9ydENpcmN1aXQ6IHRydWUsCgkJCQl1cmw6ICdub2RlOm9yaWdpbmFsLWZzJwoJCQl9Ow</span></div><div><span>oJCX0KCgkJLy8gRGVmZXIgdG8gdGhlIG5leHQgaG9vayBpbiB0aGUgY2hhaW4sIHdoaWNoIHdvdWxkIGJlIHRoZQoJCS8vIE5vZGUuanMgZGVmYXVsdCByZXNvbHZlIGlmIHRoaXMgaXMgdGhlI</span></div><div><span>Gxhc3QgdXNlci1zcGVjaWZpZWQgbG9hZGVyLgoJCXJldHVybiBuZXh0UmVzb2x2ZShzcGVjaWZpZXIsIGNvbnRleHQpOwoJfQ==:13:10)                                         </span></div><div><span>    at nextResolve (node:internal/modules/esm/hooks:748:28)                                                                                        </span></div><div><span>    at resolve (data:text/javascript;base64,CglsZXQgbG9va3VwOwoJZXhwb3J0IGNvbnN0IGluaXRpYWxpemUgPSBhc3luYyAoY29udGV4dCkgPT4gewoJCWxldCByZXF1ZXN0SWR</span></div><div><span>zID0gMDsKCQljb25zdCB7IHBvcnQgfSA9IGNvbnRleHQ7CgkJY29uc3QgcGVuZGluZ1JlcXVlc3RzID0gbmV3IE1hcCgpOwoJCXBvcnQub25tZXNzYWdlID0gKGV2ZW50KSA9PiB7CgkJCWNvbn</span></div><div><span>N0IHsgaWQsIHVybCB9ID0gZXZlbnQuZGF0YTsKCQkJcGVuZGluZ1JlcXVlc3RzLmdldChpZCk/Lih1cmwpOwoJCX07CgkJbG9va3VwID0gdXJsID0+IHsKCQkJLy8gZGVidWdnZXI7CgkJCWNvb</span></div><div><span>nN0IG15SWQgPSByZXF1ZXN0SWRzKys7CgkJCXJldHVybiBuZXcgUHJvbWlzZSgocmVzb2x2ZSkgPT4gewoJCQkJcGVuZGluZ1JlcXVlc3RzLnNldChteUlkLCByZXNvbHZlKTsKCQkJCXBvcnQu</span></div><div><span>cG9zdE1lc3NhZ2UoeyBpZDogbXlJZCwgdXJsLCB9KTsKCQkJfSk7CgkJfTsKCX07CglleHBvcnQgY29uc3QgcmVzb2x2ZSA9IGFzeW5jIChzcGVjaWZpZXIsIGNvbnRleHQsIG5leHRSZXNvbHZ</span></div><div><span>lKSA9PiB7CgkJaWYgKHNwZWNpZmllciAhPT0gJ3ZzY29kZScgfHwgIWNvbnRleHQucGFyZW50VVJMKSB7CgkJCXJldHVybiBuZXh0UmVzb2x2ZShzcGVjaWZpZXIsIGNvbnRleHQpOwoJCX0KCQ</span></div><div><span>ljb25zdCBvdGhlclVybCA9IGF3YWl0IGxvb2t1cChjb250ZXh0LnBhcmVudFVSTCk7CgkJcmV0dXJuIHsKCQkJdXJsOiBvdGhlclVybCwKCQkJc2hvcnRDaXJjdWl0OiB0cnVlLAoJCX07Cgl9O</span></div><div><span>w==:22:11)                                                                                                                                         </span></div><div><span>    at nextResolve (node:internal/modules/esm/hooks:748:28)                                                                                        </span></div><div><span>    at Hooks.resolve (node:internal/modules/esm/hooks:240:30)                                                                                      </span></div><div><span>    at handleMessage (node:internal/modules/esm/worker:199:24)                                                                                     </span></div><div><span>[main 2025-11-17T16:55:21.919Z] Extension host with pid 168792 exited with code: 0, signal: unknown.                                               </span></div><div><span>Exit code:   1                                                                                                                                     </span></div><div><span>Failed to run VS Code extension tests: TestRunFailedError: Test run failed with code 1                                                             </span></div><div><span>    at ChildProcess.onProcessClosed </span><span style='color: #666666;'>(D:\\Projects\\Chat-Hindsight\\</span><span>node_modules\\</span><span style='text-decoration: underline;'>@vscode</span><span>\\test-electron\\out\\runTest.js:110:24</span><span style='color: #666666;'>)</span><span>                          </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess.emit (node:events:518:28)</span><span>                                                                                                      </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess._handle.onexit (node:internal/child_process:293:12)</span><span> {                                                                          </span></div><div><span>  code: </span><span style='color: #e5e510;'>1</span><span>,                                                                                                                                         </span></div><div><span>  signal: </span><span style='color: #666666;'>undefined</span><span>                                                                                                                                </span></div><div><span>}                                                                                                                                                  </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "a8eb17cf-5ef2-411a-a2d0-854e8ef1f84c"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "4c5f0188-5de8-45c9-9778-4ba63541848c"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm run test:extension",
+              "toolEdited": "npm run test:extension"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>> chat-hindsight@0.0.0 test:extension                                                                                                              </span></div><div><span>> tsx packages/vscode-extension/test/runTests.ts                                                                                                   </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Validated version: 1.106.0                                                                                                                       </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Found existing install in D:\\Projects\\Chat-Hindsight\\.vscode-test\\vscode-win32-x64-archive-1.106.0                                               </span></div><div><span>Warning: Unable to install GitHub.copilot. Continuing without it.                                                                                  </span></div><div><span>Warning: Unable to install GitHub.copilot-chat. Continuing without it.                                                                             </span></div><div><span>                                                                                                                                                   </span></div><div><span>[main 2025-11-17T16:55:37.514Z] update#setState disabled                                                                                           </span></div><div><span>[main 2025-11-17T16:55:37.517Z] update#ctor - updates are disabled by the environment                                                              </span></div><div><span>[main 2025-11-17T16:55:37.548Z] Error: Error mutex already exists                                                                                  </span></div><div><span>    at Tu.S (file:///D:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/main.js:128:18405)                 </span></div><div><span>ChatSessionStore: Migrating 0 chat sessions from storage service to file system                                                                    </span></div><div><span>Started local extension host with pid 169296.                                                                                                      </span></div><div><span>Started initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vscode</span></div><div><span>-tests-vsEYrR/extensions                                                                                                                           </span></div><div><span>Completed initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vsco</span></div><div><span>de-tests-vsEYrR/extensions                                                                                                                         </span></div><div><span>Loading development extension at d:\\Projects\\Chat-Hindsight\\packages\\vscode-extension                                                              </span></div><div><span>MCP Registry configured: https://api.mcp.github.com                                                                                                </span></div><div><span>Settings Sync: Account status changed from uninitialized to unavailable                                                                            </span></div><div><span>ReferenceError: suite is not defined                                                                                                               </span></div><div><span>        at file:///d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js:4:1                                                    </span></div><div><span>        at ModuleJob.run (node:internal/modules/esm/module_job:345:25)                                                                             </span></div><div><span>        at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)                                                         </span></div><div><span>        at async xX.Cb (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/workbench/api/node/ex</span></div><div><span>tensionHostProcess.js:251:1222)                                                                                                                    </span></div><div><span>        at async xX.sb (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/workbench/api/node/ex</span></div><div><span>tensionHostProcess.js:118:17503)                                                                                                                   </span></div><div><span>        at async xX.$extensionTestsExecute (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/w</span></div><div><span>orkbench/api/node/extensionHostProcess.js:118:17252)                                                                                               </span></div><div><span>[main 2025-11-17T16:55:43.456Z] Extension host with pid 169296 exited with code: 0, signal: unknown.                                               </span></div><div><span>Exit code:   1                                                                                                                                     </span></div><div><span>Failed to run VS Code extension tests: TestRunFailedError: Test run failed with code 1                                                             </span></div><div><span>    at ChildProcess.onProcessClosed </span><span style='color: #666666;'>(D:\\Projects\\Chat-Hindsight\\</span><span>node_modules\\</span><span style='text-decoration: underline;'>@vscode</span><span>\\test-electron\\out\\runTest.js:110:24</span><span style='color: #666666;'>)</span><span>                          </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess.emit (node:events:518:28)</span><span>                                                                                                      </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess._handle.onexit (node:internal/child_process:293:12)</span><span> {                                                                          </span></div><div><span>  code: </span><span style='color: #e5e510;'>1</span><span>,                                                                                                                                         </span></div><div><span>  signal: </span><span style='color: #666666;'>undefined</span><span>                                                                                                                                </span></div><div><span>}                                                                                                                                                  </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "cf0d8397-dec1-4602-bc97-9feb38a7eb21"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "bcd50053-5192-4abd-a6ae-574255c805f4"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm run test:extension",
+              "toolEdited": "npm run test:extension"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>> chat-hindsight@0.0.0 test:extension                                                                                                              </span></div><div><span>> tsx packages/vscode-extension/test/runTests.ts                                                                                                   </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Validated version: 1.106.0                                                                                                                       </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Found existing install in D:\\Projects\\Chat-Hindsight\\.vscode-test\\vscode-win32-x64-archive-1.106.0                                               </span></div><div><span>Warning: Unable to install GitHub.copilot. Continuing without it.                                                                                  </span></div><div><span>Warning: Unable to install GitHub.copilot-chat. Continuing without it.                                                                             </span></div><div><span>                                                                                                                                                   </span></div><div><span>[main 2025-11-17T16:56:13.935Z] update#setState disabled                                                                                           </span></div><div><span>[main 2025-11-17T16:56:13.937Z] update#ctor - updates are disabled by the environment                                                              </span></div><div><span>[main 2025-11-17T16:56:13.969Z] Error: Error mutex already exists                                                                                  </span></div><div><span>    at Tu.S (file:///D:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/main.js:128:18405)                 </span></div><div><span>ChatSessionStore: Migrating 0 chat sessions from storage service to file system                                                                    </span></div><div><span>Started local extension host with pid 126984.                                                                                                      </span></div><div><span>Started initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vscode</span></div><div><span>-tests-MCQNwo/extensions                                                                                                                           </span></div><div><span>Completed initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vsco</span></div><div><span>de-tests-MCQNwo/extensions                                                                                                                         </span></div><div><span>Loading development extension at d:\\Projects\\Chat-Hindsight\\packages\\vscode-extension                                                              </span></div><div><span>MCP Registry configured: https://api.mcp.github.com                                                                                                </span></div><div><span>Settings Sync: Account status changed from uninitialized to unavailable                                                                            </span></div><div><span>Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'mocha' imported from d:\\Projects\\Chat-Hindsight\\packages\\vscode-extension\\test\\suite\\index.js   </span></div><div><span>    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:266:9)                                                                  </span></div><div><span>    at packageResolve (node:internal/modules/esm/resolve:779:81)                                                                                   </span></div><div><span>    at moduleResolve (node:internal/modules/esm/resolve:865:18)                                                                                    </span></div><div><span>    at defaultResolve (node:internal/modules/esm/resolve:995:11)                                                                                   </span></div><div><span>    at nextResolve (node:internal/modules/esm/hooks:748:28)                                                                                        </span></div><div><span>    at resolve (data:text/javascript;base64,CglleHBvcnQgYXN5bmMgZnVuY3Rpb24gcmVzb2x2ZShzcGVjaWZpZXIsIGNvbnRleHQsIG5leHRSZXNvbHZlKSB7CgkJaWYgKHNwZWN</span></div><div><span>pZmllciA9PT0gJ2ZzJykgewoJCQlyZXR1cm4gewoJCQkJZm9ybWF0OiAnYnVpbHRpbicsCgkJCQlzaG9ydENpcmN1aXQ6IHRydWUsCgkJCQl1cmw6ICdub2RlOm9yaWdpbmFsLWZzJwoJCQl9Ow</span></div><div><span>oJCX0KCgkJLy8gRGVmZXIgdG8gdGhlIG5leHQgaG9vayBpbiB0aGUgY2hhaW4sIHdoaWNoIHdvdWxkIGJlIHRoZQoJCS8vIE5vZGUuanMgZGVmYXVsdCByZXNvbHZlIGlmIHRoaXMgaXMgdGhlI</span></div><div><span>Gxhc3QgdXNlci1zcGVjaWZpZWQgbG9hZGVyLgoJCXJldHVybiBuZXh0UmVzb2x2ZShzcGVjaWZpZXIsIGNvbnRleHQpOwoJfQ==:13:10)                                         </span></div><div><span>    at nextResolve (node:internal/modules/esm/hooks:748:28)                                                                                        </span></div><div><span>    at resolve (data:text/javascript;base64,CglsZXQgbG9va3VwOwoJZXhwb3J0IGNvbnN0IGluaXRpYWxpemUgPSBhc3luYyAoY29udGV4dCkgPT4gewoJCWxldCByZXF1ZXN0SWR</span></div><div><span>zID0gMDsKCQljb25zdCB7IHBvcnQgfSA9IGNvbnRleHQ7CgkJY29uc3QgcGVuZGluZ1JlcXVlc3RzID0gbmV3IE1hcCgpOwoJCXBvcnQub25tZXNzYWdlID0gKGV2ZW50KSA9PiB7CgkJCWNvbn</span></div><div><span>N0IHsgaWQsIHVybCB9ID0gZXZlbnQuZGF0YTsKCQkJcGVuZGluZ1JlcXVlc3RzLmdldChpZCk/Lih1cmwpOwoJCX07CgkJbG9va3VwID0gdXJsID0+IHsKCQkJLy8gZGVidWdnZXI7CgkJCWNvb</span></div><div><span>nN0IG15SWQgPSByZXF1ZXN0SWRzKys7CgkJCXJldHVybiBuZXcgUHJvbWlzZSgocmVzb2x2ZSkgPT4gewoJCQkJcGVuZGluZ1JlcXVlc3RzLnNldChteUlkLCByZXNvbHZlKTsKCQkJCXBvcnQu</span></div><div><span>cG9zdE1lc3NhZ2UoeyBpZDogbXlJZCwgdXJsLCB9KTsKCQkJfSk7CgkJfTsKCX07CglleHBvcnQgY29uc3QgcmVzb2x2ZSA9IGFzeW5jIChzcGVjaWZpZXIsIGNvbnRleHQsIG5leHRSZXNvbHZ</span></div><div><span>lKSA9PiB7CgkJaWYgKHNwZWNpZmllciAhPT0gJ3ZzY29kZScgfHwgIWNvbnRleHQucGFyZW50VVJMKSB7CgkJCXJldHVybiBuZXh0UmVzb2x2ZShzcGVjaWZpZXIsIGNvbnRleHQpOwoJCX0KCQ</span></div><div><span>ljb25zdCBvdGhlclVybCA9IGF3YWl0IGxvb2t1cChjb250ZXh0LnBhcmVudFVSTCk7CgkJcmV0dXJuIHsKCQkJdXJsOiBvdGhlclVybCwKCQkJc2hvcnRDaXJjdWl0OiB0cnVlLAoJCX07Cgl9O</span></div><div><span>w==:22:11)                                                                                                                                         </span></div><div><span>    at nextResolve (node:internal/modules/esm/hooks:748:28)                                                                                        </span></div><div><span>    at Hooks.resolve (node:internal/modules/esm/hooks:240:30)                                                                                      </span></div><div><span>[main 2025-11-17T16:56:19.835Z] Extension host with pid 126984 exited with code: 0, signal: unknown.                                               </span></div><div><span>Exit code:   1                                                                                                                                     </span></div><div><span>Failed to run VS Code extension tests: TestRunFailedError: Test run failed with code 1                                                             </span></div><div><span>    at ChildProcess.onProcessClosed </span><span style='color: #666666;'>(D:\\Projects\\Chat-Hindsight\\</span><span>node_modules\\</span><span style='text-decoration: underline;'>@vscode</span><span>\\test-electron\\out\\runTest.js:110:24</span><span style='color: #666666;'>)</span><span>                          </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess.emit (node:events:518:28)</span><span>                                                                                                      </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess._handle.onexit (node:internal/child_process:293:12)</span><span> {                                                                          </span></div><div><span>  code: </span><span style='color: #e5e510;'>1</span><span>,                                                                                                                                         </span></div><div><span>  signal: </span><span style='color: #666666;'>undefined</span><span>                                                                                                                                </span></div><div><span>}                                                                                                                                                  </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "e067c4e7-1568-4c69-b082-1ada5406e2c4"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "d634c17d-acbc-4133-9a4e-75b686c96333"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm install",
+              "toolEdited": "npm install"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>added 117 packages, and audited 381 packages in 4s                                                                                                 </span></div><div><span>                                                                                                                                                   </span></div><div><span>85 packages are looking for funding                                                                                                                </span></div><div><span>  run `npm fund` for details                                                                                                                       </span></div><div><span>                                                                                                                                                   </span></div><div><span>4 </span><span style='color: #f5f543; font-weight: bold;'>moderate</span><span> severity vulnerabilities                                                                                                                </span></div><div><span>                                                                                                                                                   </span></div><div><span>To address all issues (including breaking changes), run:                                                                                           </span></div><div><span>  npm audit fix --force                                                                                                                            </span></div><div><span>                                                                                                                                                   </span></div><div><span>Run `npm audit` for details.                                                                                                                       </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "6ef6f913-0072-41e3-a63b-04191bda9f0a"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm run test:extension",
+              "toolEdited": "npm run test:extension"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>> chat-hindsight@0.0.0 test:extension                                                                                                              </span></div><div><span>> tsx packages/vscode-extension/test/runTests.ts                                                                                                   </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Validated version: 1.106.0                                                                                                                       </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Found existing install in D:\\Projects\\Chat-Hindsight\\.vscode-test\\vscode-win32-x64-archive-1.106.0                                               </span></div><div><span>Warning: Unable to install GitHub.copilot. Continuing without it.                                                                                  </span></div><div><span>Warning: Unable to install GitHub.copilot-chat. Continuing without it.                                                                             </span></div><div><span>                                                                                                                                                   </span></div><div><span>[main 2025-11-17T16:56:51.506Z] update#setState disabled                                                                                           </span></div><div><span>[main 2025-11-17T16:56:51.508Z] update#ctor - updates are disabled by the environment                                                              </span></div><div><span>[main 2025-11-17T16:56:51.536Z] Error: Error mutex already exists                                                                                  </span></div><div><span>    at Tu.S (file:///D:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/main.js:128:18405)                 </span></div><div><span>ChatSessionStore: Migrating 0 chat sessions from storage service to file system                                                                    </span></div><div><span>Started local extension host with pid 127560.                                                                                                      </span></div><div><span>Started initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vscode</span></div><div><span>-tests-uSozkV/extensions                                                                                                                           </span></div><div><span>Completed initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vsco</span></div><div><span>de-tests-uSozkV/extensions                                                                                                                         </span></div><div><span>Loading development extension at d:\\Projects\\Chat-Hindsight\\packages\\vscode-extension                                                              </span></div><div><span>MCP Registry configured: https://api.mcp.github.com                                                                                                </span></div><div><span>Settings Sync: Account status changed from uninitialized to unavailable                                                                            </span></div><div><span>TypeError: Cannot read properties of undefined (reading 'describe')                                                                                </span></div><div><span>        at exports.describe (d:\\Projects\\Chat-Hindsight\\node_modules\\mocha\\lib\\mocha.js:119:26)                                                    </span></div><div><span>        at file:///d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js:5:1                                                    </span></div><div><span>        at ModuleJob.run (node:internal/modules/esm/module_job:345:25)                                                                             </span></div><div><span>        at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)                                                         </span></div><div><span>        at async xX.Cb (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/workbench/api/node/ex</span></div><div><span>tensionHostProcess.js:251:1222)                                                                                                                    </span></div><div><span>        at async xX.sb (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/workbench/api/node/ex</span></div><div><span>tensionHostProcess.js:118:17503)                                                                                                                   </span></div><div><span>        at async xX.$extensionTestsExecute (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/w</span></div><div><span>orkbench/api/node/extensionHostProcess.js:118:17252)                                                                                               </span></div><div><span>[main 2025-11-17T16:57:00.157Z] Extension host with pid 127560 exited with code: 0, signal: unknown.                                               </span></div><div><span>Exit code:   1                                                                                                                                     </span></div><div><span>Failed to run VS Code extension tests: TestRunFailedError: Test run failed with code 1                                                             </span></div><div><span>    at ChildProcess.onProcessClosed </span><span style='color: #666666;'>(D:\\Projects\\Chat-Hindsight\\</span><span>node_modules\\</span><span style='text-decoration: underline;'>@vscode</span><span>\\test-electron\\out\\runTest.js:110:24</span><span style='color: #666666;'>)</span><span>                          </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess.emit (node:events:518:28)</span><span>                                                                                                      </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess._handle.onexit (node:internal/child_process:293:12)</span><span> {                                                                          </span></div><div><span>  code: </span><span style='color: #e5e510;'>1</span><span>,                                                                                                                                         </span></div><div><span>  signal: </span><span style='color: #666666;'>undefined</span><span>                                                                                                                                </span></div><div><span>}                                                                                                                                                  </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "dcb94715-fa69-44a8-a42a-058e38efa366"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "db92dedb-aa91-454e-9d53-e3c2d6b5b93a"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm run test:extension",
+              "toolEdited": "npm run test:extension"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>> chat-hindsight@0.0.0 test:extension                                                                                                              </span></div><div><span>> tsx packages/vscode-extension/test/runTests.ts                                                                                                   </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Validated version: 1.106.0                                                                                                                       </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Found existing install in D:\\Projects\\Chat-Hindsight\\.vscode-test\\vscode-win32-x64-archive-1.106.0                                               </span></div><div><span>Warning: Unable to install GitHub.copilot. Continuing without it.                                                                                  </span></div><div><span>Warning: Unable to install GitHub.copilot-chat. Continuing without it.                                                                             </span></div><div><span>                                                                                                                                                   </span></div><div><span>[main 2025-11-17T16:57:26.748Z] update#setState disabled                                                                                           </span></div><div><span>[main 2025-11-17T16:57:26.750Z] update#ctor - updates are disabled by the environment                                                              </span></div><div><span>[main 2025-11-17T16:57:26.786Z] Error: Error mutex already exists                                                                                  </span></div><div><span>    at Tu.S (file:///D:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/main.js:128:18405)                 </span></div><div><span>ChatSessionStore: Migrating 0 chat sessions from storage service to file system                                                                    </span></div><div><span>Started local extension host with pid 152336.                                                                                                      </span></div><div><span>Started initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vscode</span></div><div><span>-tests-mu54Ag/extensions                                                                                                                           </span></div><div><span>Completed initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vsco</span></div><div><span>de-tests-mu54Ag/extensions                                                                                                                         </span></div><div><span>Loading development extension at d:\\Projects\\Chat-Hindsight\\packages\\vscode-extension                                                              </span></div><div><span>MCP Registry configured: https://api.mcp.github.com                                                                                                </span></div><div><span>Settings Sync: Account status changed from uninitialized to unavailable                                                                            </span></div><div><span>TypeError: suite is not a function                                                                                                                 </span></div><div><span>        at file:///d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js:7:1                                                    </span></div><div><span>        at ModuleJob.run (node:internal/modules/esm/module_job:345:25)                                                                             </span></div><div><span>        at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)                                                         </span></div><div><span>        at async xX.Cb (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/workbench/api/node/ex</span></div><div><span>tensionHostProcess.js:251:1222)                                                                                                                    </span></div><div><span>        at async xX.sb (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/workbench/api/node/ex</span></div><div><span>tensionHostProcess.js:118:17503)                                                                                                                   </span></div><div><span>        at async xX.$extensionTestsExecute (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/w</span></div><div><span>orkbench/api/node/extensionHostProcess.js:118:17252)                                                                                               </span></div><div><span>[main 2025-11-17T16:57:33.328Z] Extension host with pid 152336 exited with code: 0, signal: unknown.                                               </span></div><div><span>Exit code:   1                                                                                                                                     </span></div><div><span>Failed to run VS Code extension tests: TestRunFailedError: Test run failed with code 1                                                             </span></div><div><span>    at ChildProcess.onProcessClosed </span><span style='color: #666666;'>(D:\\Projects\\Chat-Hindsight\\</span><span>node_modules\\</span><span style='text-decoration: underline;'>@vscode</span><span>\\test-electron\\out\\runTest.js:110:24</span><span style='color: #666666;'>)</span><span>                          </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess.emit (node:events:518:28)</span><span>                                                                                                      </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess._handle.onexit (node:internal/child_process:293:12)</span><span> {                                                                          </span></div><div><span>  code: </span><span style='color: #e5e510;'>1</span><span>,                                                                                                                                         </span></div><div><span>  signal: </span><span style='color: #666666;'>undefined</span><span>                                                                                                                                </span></div><div><span>}                                                                                                                                                  </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "b9619398-0434-44fb-a429-a6e7af0d7c39"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "b65ced03-0d56-4f95-b241-a7e851c3f421"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm run test:extension",
+              "toolEdited": "npm run test:extension"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>> chat-hindsight@0.0.0 test:extension                                                                                                              </span></div><div><span>> tsx packages/vscode-extension/test/runTests.ts                                                                                                   </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Validated version: 1.106.0                                                                                                                       </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Found existing install in D:\\Projects\\Chat-Hindsight\\.vscode-test\\vscode-win32-x64-archive-1.106.0                                               </span></div><div><span>Warning: Unable to install GitHub.copilot. Continuing without it.                                                                                  </span></div><div><span>Warning: Unable to install GitHub.copilot-chat. Continuing without it.                                                                             </span></div><div><span>                                                                                                                                                   </span></div><div><span>[main 2025-11-17T16:57:58.217Z] update#setState disabled                                                                                           </span></div><div><span>[main 2025-11-17T16:57:58.219Z] update#ctor - updates are disabled by the environment                                                              </span></div><div><span>[main 2025-11-17T16:57:58.247Z] Error: Error mutex already exists                                                                                  </span></div><div><span>    at Tu.S (file:///D:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/main.js:128:18405)                 </span></div><div><span>ChatSessionStore: Migrating 0 chat sessions from storage service to file system                                                                    </span></div><div><span>Started local extension host with pid 151120.                                                                                                      </span></div><div><span>Started initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vscode</span></div><div><span>-tests-WCPRsE/extensions                                                                                                                           </span></div><div><span>Completed initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vsco</span></div><div><span>de-tests-WCPRsE/extensions                                                                                                                         </span></div><div><span>Loading development extension at d:\\Projects\\Chat-Hindsight\\packages\\vscode-extension                                                              </span></div><div><span>MCP Registry configured: https://api.mcp.github.com                                                                                                </span></div><div><span>Settings Sync: Account status changed from uninitialized to unavailable                                                                            </span></div><div><span>TypeError: Cannot read properties of undefined (reading 'describe')                                                                                </span></div><div><span>        at exports.describe (d:\\Projects\\Chat-Hindsight\\node_modules\\mocha\\lib\\mocha.js:119:26)                                                    </span></div><div><span>        at file:///d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js:7:1                                                    </span></div><div><span>        at ModuleJob.run (node:internal/modules/esm/module_job:345:25)                                                                             </span></div><div><span>        at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)                                                         </span></div><div><span>        at async xX.Cb (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/workbench/api/node/ex</span></div><div><span>tensionHostProcess.js:251:1222)                                                                                                                    </span></div><div><span>        at async xX.sb (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/workbench/api/node/ex</span></div><div><span>tensionHostProcess.js:118:17503)                                                                                                                   </span></div><div><span>        at async xX.$extensionTestsExecute (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/w</span></div><div><span>orkbench/api/node/extensionHostProcess.js:118:17252)                                                                                               </span></div><div><span>[main 2025-11-17T16:58:04.186Z] Extension host with pid 151120 exited with code: 0, signal: unknown.                                               </span></div><div><span>Exit code:   1                                                                                                                                     </span></div><div><span>Failed to run VS Code extension tests: TestRunFailedError: Test run failed with code 1                                                             </span></div><div><span>    at ChildProcess.onProcessClosed </span><span style='color: #666666;'>(D:\\Projects\\Chat-Hindsight\\</span><span>node_modules\\</span><span style='text-decoration: underline;'>@vscode</span><span>\\test-electron\\out\\runTest.js:110:24</span><span style='color: #666666;'>)</span><span>                          </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess.emit (node:events:518:28)</span><span>                                                                                                      </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess._handle.onexit (node:internal/child_process:293:12)</span><span> {                                                                          </span></div><div><span>  code: </span><span style='color: #e5e510;'>1</span><span>,                                                                                                                                         </span></div><div><span>  signal: </span><span style='color: #666666;'>undefined</span><span>                                                                                                                                </span></div><div><span>}                                                                                                                                                  </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "6bebc6b0-9bf7-4285-87c0-a6bc909544fa"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "136db017-9a32-4945-90fb-30a4b7d8afcf"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm run test:extension",
+              "toolEdited": "npm run test:extension"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>> chat-hindsight@0.0.0 test:extension                                                                                                              </span></div><div><span>> tsx packages/vscode-extension/test/runTests.ts                                                                                                   </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Validated version: 1.106.0                                                                                                                       </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Found existing install in D:\\Projects\\Chat-Hindsight\\.vscode-test\\vscode-win32-x64-archive-1.106.0                                               </span></div><div><span>Warning: Unable to install GitHub.copilot. Continuing without it.                                                                                  </span></div><div><span>Warning: Unable to install GitHub.copilot-chat. Continuing without it.                                                                             </span></div><div><span>                                                                                                                                                   </span></div><div><span>[main 2025-11-17T16:58:20.400Z] update#setState disabled                                                                                           </span></div><div><span>[main 2025-11-17T16:58:20.402Z] update#ctor - updates are disabled by the environment                                                              </span></div><div><span>[main 2025-11-17T16:58:20.441Z] Error: Error mutex already exists                                                                                  </span></div><div><span>    at Tu.S (file:///D:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/main.js:128:18405)                 </span></div><div><span>ChatSessionStore: Migrating 0 chat sessions from storage service to file system                                                                    </span></div><div><span>Started local extension host with pid 125700.                                                                                                      </span></div><div><span>Started initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vscode</span></div><div><span>-tests-AIpiza/extensions                                                                                                                           </span></div><div><span>Completed initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vsco</span></div><div><span>de-tests-AIpiza/extensions                                                                                                                         </span></div><div><span>Loading development extension at d:\\Projects\\Chat-Hindsight\\packages\\vscode-extension                                                              </span></div><div><span>MCP Registry configured: https://api.mcp.github.com                                                                                                </span></div><div><span>Settings Sync: Account status changed from uninitialized to unavailable                                                                            </span></div><div><span>TypeError: Cannot read properties of undefined (reading 'describe')                                                                                </span></div><div><span>        at exports.describe (d:\\Projects\\Chat-Hindsight\\node_modules\\mocha\\lib\\mocha.js:119:26)                                                    </span></div><div><span>        at file:///d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js:5:1                                                    </span></div><div><span>        at ModuleJob.run (node:internal/modules/esm/module_job:345:25)                                                                             </span></div><div><span>        at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)                                                         </span></div><div><span>        at async xX.Cb (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/workbench/api/node/ex</span></div><div><span>tensionHostProcess.js:251:1222)                                                                                                                    </span></div><div><span>        at async xX.sb (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/workbench/api/node/ex</span></div><div><span>tensionHostProcess.js:118:17503)                                                                                                                   </span></div><div><span>        at async xX.$extensionTestsExecute (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/w</span></div><div><span>orkbench/api/node/extensionHostProcess.js:118:17252)                                                                                               </span></div><div><span>[main 2025-11-17T16:58:26.560Z] Extension host with pid 125700 exited with code: 0, signal: unknown.                                               </span></div><div><span>Exit code:   1                                                                                                                                     </span></div><div><span>Failed to run VS Code extension tests: TestRunFailedError: Test run failed with code 1                                                             </span></div><div><span>    at ChildProcess.onProcessClosed </span><span style='color: #666666;'>(D:\\Projects\\Chat-Hindsight\\</span><span>node_modules\\</span><span style='text-decoration: underline;'>@vscode</span><span>\\test-electron\\out\\runTest.js:110:24</span><span style='color: #666666;'>)</span><span>                          </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess.emit (node:events:518:28)</span><span>                                                                                                      </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess._handle.onexit (node:internal/child_process:293:12)</span><span> {                                                                          </span></div><div><span>  code: </span><span style='color: #e5e510;'>1</span><span>,                                                                                                                                         </span></div><div><span>  signal: </span><span style='color: #666666;'>undefined</span><span>                                                                                                                                </span></div><div><span>}                                                                                                                                                  </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "05da22d7-2eb0-4cf8-839f-a60447d50a0c"
+        },
+        {
+          "kind": "progressTaskSerialized"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_readFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Reading [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "075e4c7f-498d-4de2-9794-e711edd5d0e4"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "eb1d27e9-a3da-437c-97e4-c9d11f71ed6b"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm run test:extension",
+              "toolEdited": "npm run test:extension"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>> chat-hindsight@0.0.0 test:extension                                                                                                              </span></div><div><span>> tsx packages/vscode-extension/test/runTests.ts                                                                                                   </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Validated version: 1.106.0                                                                                                                       </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Found existing install in D:\\Projects\\Chat-Hindsight\\.vscode-test\\vscode-win32-x64-archive-1.106.0                                               </span></div><div><span>Warning: Unable to install GitHub.copilot. Continuing without it.                                                                                  </span></div><div><span>Warning: Unable to install GitHub.copilot-chat. Continuing without it.                                                                             </span></div><div><span>                                                                                                                                                   </span></div><div><span>[main 2025-11-17T16:59:57.869Z] update#setState disabled                                                                                           </span></div><div><span>[main 2025-11-17T16:59:57.871Z] update#ctor - updates are disabled by the environment                                                              </span></div><div><span>[main 2025-11-17T16:59:57.904Z] Error: Error mutex already exists                                                                                  </span></div><div><span>    at Tu.S (file:///D:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/main.js:128:18405)                 </span></div><div><span>ChatSessionStore: Migrating 0 chat sessions from storage service to file system                                                                    </span></div><div><span>Started local extension host with pid 167088.                                                                                                      </span></div><div><span>Started initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vscode</span></div><div><span>-tests-Tt9yQ4/extensions                                                                                                                           </span></div><div><span>Completed initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vsco</span></div><div><span>de-tests-Tt9yQ4/extensions                                                                                                                         </span></div><div><span>Loading development extension at d:\\Projects\\Chat-Hindsight\\packages\\vscode-extension                                                              </span></div><div><span>MCP Registry configured: https://api.mcp.github.com                                                                                                </span></div><div><span>Settings Sync: Account status changed from uninitialized to unavailable                                                                            </span></div><div><span>ReferenceError: suite is not defined                                                                                                               </span></div><div><span>        at file:///d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.js:4:1                                                    </span></div><div><span>        at ModuleJob.run (node:internal/modules/esm/module_job:345:25)                                                                             </span></div><div><span>        at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)                                                         </span></div><div><span>        at async xX.Cb (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/workbench/api/node/ex</span></div><div><span>tensionHostProcess.js:251:1222)                                                                                                                    </span></div><div><span>        at async xX.sb (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/workbench/api/node/ex</span></div><div><span>tensionHostProcess.js:118:17503)                                                                                                                   </span></div><div><span>        at async xX.$extensionTestsExecute (file:///d:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/vs/w</span></div><div><span>orkbench/api/node/extensionHostProcess.js:118:17252)                                                                                               </span></div><div><span>[main 2025-11-17T17:00:03.792Z] Extension host with pid 167088 exited with code: 0, signal: unknown.                                               </span></div><div><span>Exit code:   1                                                                                                                                     </span></div><div><span>Failed to run VS Code extension tests: TestRunFailedError: Test run failed with code 1                                                             </span></div><div><span>    at ChildProcess.onProcessClosed </span><span style='color: #666666;'>(D:\\Projects\\Chat-Hindsight\\</span><span>node_modules\\</span><span style='text-decoration: underline;'>@vscode</span><span>\\test-electron\\out\\runTest.js:110:24</span><span style='color: #666666;'>)</span><span>                          </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess.emit (node:events:518:28)</span><span>                                                                                                      </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess._handle.onexit (node:internal/child_process:293:12)</span><span> {                                                                          </span></div><div><span>  code: </span><span style='color: #e5e510;'>1</span><span>,                                                                                                                                         </span></div><div><span>  signal: </span><span style='color: #666666;'>undefined</span><span>                                                                                                                                </span></div><div><span>}                                                                                                                                                  </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "03173483-73e8-42db-83bd-d0b2de62ec65"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_readFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Reading [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/runTests.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/runTests.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/test/runTests.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/runTests.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/runTests.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/test/runTests.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "315be090-2873-4510-8ec0-2434721e2e00"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_findTextInFiles"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_findTextInFiles"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Searching for text `glob` (`**/package.json`)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "pastTenseMessage": {
+            "value": "Searched for text `glob` (`**/package.json`), 11 results",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "isComplete": true,
+          "toolCallId": "e032fc54-fa1c-456f-91bc-804c007a41ac"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_readFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Reading [](file:///d%3A/Projects/Chat-Hindsight/package.json)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/package.json": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/package.json",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///d%3A/Projects/Chat-Hindsight/package.json)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/package.json": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/package.json",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "44fb3900-cf3e-4fe4-b393-b591deaf8c39"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_readFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Reading [](file:///d%3A/Projects/Chat-Hindsight/node_modules/%40vscode/test-electron/out/runTest.js)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/node_modules/%40vscode/test-electron/out/runTest.js": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/node_modules/@vscode/test-electron/out/runTest.js",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///d%3A/Projects/Chat-Hindsight/node_modules/%40vscode/test-electron/out/runTest.js)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/node_modules/%40vscode/test-electron/out/runTest.js": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/node_modules/@vscode/test-electron/out/runTest.js",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "ef5be362-0707-48da-8eff-df605c6a15a3"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_listDirectory"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Reading [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "033c166e-6a42-4e5e-9f0b-f4b99a34b98c"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_readFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Reading [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/index.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "bb5eba0c-18f6-4f89-bac9-6ac296f7208d"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_readFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Reading [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/tsconfig.json)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/tsconfig.json": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/tsconfig.json",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/tsconfig.json)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/tsconfig.json": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/tsconfig.json",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "b00f7d10-b3c1-4fe6-9736-fd93778b75e9"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "a70fe4c1-1f3b-4e45-9f2b-c098136d3b10"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_createFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Creating [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/materialize.test.js)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/materialize.test.js": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/materialize.test.js",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Created [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/materialize.test.js)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/materialize.test.js": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/test/suite/materialize.test.js",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "26f6eac3-9e1f-4a98-852d-e2e8a21a7d23"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "1cf210de-5d09-4c1d-b358-73bebebb9856"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm run test:extension",
+              "toolEdited": "npm run test:extension"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>> chat-hindsight@0.0.0 test:extension                                                                                                              </span></div><div><span>> tsx packages/vscode-extension/test/runTests.ts                                                                                                   </span></div><div><span>                                                                                                                                                   </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Validated version: 1.106.0                                                                                                                       </span></div><div><span></span><span style='color: #0dbc79;'>✔</span><span> Found existing install in D:\\Projects\\Chat-Hindsight\\.vscode-test\\vscode-win32-x64-archive-1.106.0                                               </span></div><div><span>Warning: Unable to install GitHub.copilot. Continuing without it.                                                                                  </span></div><div><span>Warning: Unable to install GitHub.copilot-chat. Continuing without it.                                                                             </span></div><div><span>                                                                                                                                                   </span></div><div><span>[main 2025-11-17T17:02:25.109Z] update#setState disabled                                                                                           </span></div><div><span>[main 2025-11-17T17:02:25.111Z] update#ctor - updates are disabled by the environment                                                              </span></div><div><span>[main 2025-11-17T17:02:25.144Z] Error: Error mutex already exists                                                                                  </span></div><div><span>    at Tu.S (file:///D:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-archive-1.106.0/resources/app/out/main.js:128:18405)                 </span></div><div><span>ChatSessionStore: Migrating 0 chat sessions from storage service to file system                                                                    </span></div><div><span>Started local extension host with pid 158848.                                                                                                      </span></div><div><span>Started initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vscode</span></div><div><span>-tests-3uItoj/extensions                                                                                                                           </span></div><div><span>Completed initializing default profile extensions in extensions installation folder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vsco</span></div><div><span>de-tests-3uItoj/extensions                                                                                                                         </span></div><div><span>Loading development extension at d:\\Projects\\Chat-Hindsight\\packages\\vscode-extension                                                              </span></div><div><span>MCP Registry configured: https://api.mcp.github.com                                                                                                </span></div><div><span>Settings Sync: Account status changed from uninitialized to unavailable                                                                            </span></div><div><span>Extension host (LocalProcess pid: 158848) is unresponsive.                                                                                         </span></div><div><span>UNRESPONSIVE extension host: starting to profile NOW                                                                                               </span></div><div><span>[main 2025-11-17T17:44:13.691Z] Extension host with pid 158848 exited with code: 0, signal: unknown.                                               </span></div><div><span>Exit code:   1                                                                                                                                     </span></div><div><span>Failed to run VS Code extension tests: TestRunFailedError: Test run failed with code 1                                                             </span></div><div><span>    at ChildProcess.onProcessClosed </span><span style='color: #666666;'>(D:\\Projects\\Chat-Hindsight\\</span><span>node_modules\\</span><span style='text-decoration: underline;'>@vscode</span><span>\\test-electron\\out\\runTest.js:110:24</span><span style='color: #666666;'>)</span><span>                          </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess.emit (node:events:518:28)</span><span>                                                                                                      </span></div><div><span></span><span style='color: #666666;'>    at ChildProcess._handle.onexit (node:internal/child_process:293:12)</span><span> {                                                                          </span></div><div><span>  code: </span><span style='color: #e5e510;'>1</span><span>,                                                                                                                                         </span></div><div><span>  signal: </span><span style='color: #666666;'>undefined</span><span>                                                                                                                                </span></div><div><span>}                                                                                                                                                  </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "e366a91e-d852-483b-bcc4-61e90b809273"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_findFiles"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Searching for files matching `**/materializeView`",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "pastTenseMessage": {
+            "value": "Searched for files matching `**/materializeView`, no matches",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "isComplete": true,
+          "toolCallId": "916fa1fd-d1e1-4acb-8c94-05625108c4c2"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_findTextInFiles"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Searching for text `materialize view` (`**/packages/vscode-extension/**`)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "pastTenseMessage": {
+            "value": "Searched for text `materialize view` (`**/packages/vscode-extension/**`), 6 results",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "isComplete": true,
+          "toolCallId": "89ec8f55-7bea-4648-97f6-bc120aea1fa2"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_readFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Reading [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/src/commands/materializeView.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/src/commands/materializeView.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/src/commands/materializeView.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/src/commands/materializeView.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/src/commands/materializeView.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/src/commands/materializeView.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "b04b3d17-51c7-428d-ae03-a46a8f8fdd6b"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_findFiles"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Searching for files matching `**/chat-hindsight.config.jsonc`",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "pastTenseMessage": {
+            "value": "Searched for files matching `**/chat-hindsight.config.jsonc`, 1 match",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "isComplete": true,
+          "toolCallId": "1b8c6591-3860-416a-be94-82e31ccd508d"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_readFile"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_findFiles"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Searching for files matching `**/loadWorkspaceConfig`",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "pastTenseMessage": {
+            "value": "Searched for files matching `**/loadWorkspaceConfig`, no matches",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "isComplete": true,
+          "toolCallId": "e0197a92-8e0f-43d9-b50f-725420434a4e"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_findTextInFiles"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Searching for text `loadWorkspace` (`**/packages/core/src/**`)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "pastTenseMessage": {
+            "value": "Searched for text `loadWorkspace` (`**/packages/core/src/**`), 4 results",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "isComplete": true,
+          "toolCallId": "24ee4496-06ee-4450-8605-cb8944d478b1"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_readFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Reading [](file:///d%3A/Projects/Chat-Hindsight/packages/core/src/config/workspaceConfig.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/core/src/config/workspaceConfig.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/core/src/config/workspaceConfig.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///d%3A/Projects/Chat-Hindsight/packages/core/src/config/workspaceConfig.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/core/src/config/workspaceConfig.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/core/src/config/workspaceConfig.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "4443a9f9-b240-4c99-8ff7-b165805f671f"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_readFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Reading [](file:///d%3A/Projects/Chat-Hindsight/packages/core/src/persistence/database.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/core/src/persistence/database.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/core/src/persistence/database.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///d%3A/Projects/Chat-Hindsight/packages/core/src/persistence/database.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/core/src/persistence/database.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/core/src/persistence/database.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "0f1f1e80-bdb3-4236-8521-e402fe4f53e5"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_readFile"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_findFiles"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Searching for files matching `**/materializeView`",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "isComplete": true,
+          "toolCallId": "b563a433-94b8-45b4-b2ec-bb0a2dbbd71e"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_findFiles"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Searching for files matching `**/materializeView`",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "pastTenseMessage": {
+            "value": "Searched for files matching `**/materializeView`, no matches",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "isComplete": true,
+          "toolCallId": "8e194413-ab34-43b2-bdf8-c589f24891d0"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_findTextInFiles"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Searching for text `materializeView` (`**/packages/core/src/**`)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "pastTenseMessage": {
+            "value": "Searched for text `materializeView` (`**/packages/core/src/**`), 11 results",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "isComplete": true,
+          "toolCallId": "4cd53c6a-f6b5-4c47-a0c9-cc335e2e7d59"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_readFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Reading [](file:///d%3A/Projects/Chat-Hindsight/packages/core/src/views/materializeView.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/core/src/views/materializeView.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/core/src/views/materializeView.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///d%3A/Projects/Chat-Hindsight/packages/core/src/views/materializeView.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/core/src/views/materializeView.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/core/src/views/materializeView.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "c4670747-c5f4-4e7f-aa3e-107b6bbd83f1"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_readFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Reading [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/src/index.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/src/index.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/src/index.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/src/index.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/src/index.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/src/index.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "b2a9f7d7-82d6-4770-8613-173640500bc5"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_readFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Reading [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/src/watcher/ingestController.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/src/watcher/ingestController.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/src/watcher/ingestController.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/src/watcher/ingestController.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/src/watcher/ingestController.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/src/watcher/ingestController.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "395e407c-f29f-440a-b0c1-4554a76c13f7"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_findTextInFiles"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Searching for text `CHAT_HINDSIGHT` (`**/packages/vscode-extension/src/**/*.ts`)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "pastTenseMessage": {
+            "value": "Searched for text `CHAT_HINDSIGHT` (`**/packages/vscode-extension/src/**/*.ts`), no results",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {}
+          },
+          "isComplete": true,
+          "toolCallId": "22a262be-0752-4767-8808-6ee011d61f5c"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_readFile"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Reading [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/src/insights/chatParticipantHook.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/src/insights/chatParticipantHook.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/src/insights/chatParticipantHook.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/src/insights/chatParticipantHook.ts)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "file:///d%3A/Projects/Chat-Hindsight/packages/vscode-extension/src/insights/chatParticipantHook.ts": {
+                "$mid": 1,
+                "path": "/d:/Projects/Chat-Hindsight/packages/vscode-extension/src/insights/chatParticipantHook.ts",
+                "scheme": "file"
+              }
+            }
+          },
+          "isComplete": true,
+          "toolCallId": "404ce1c8-3b33-441e-860d-82a3cf63fe78"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "69c8814c-baaa-46c5-b83a-4e14d4da3768"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "654434ad-de24-4818-b0eb-c178137fe55a"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "pastTenseMessage": "$(info) Enable [shell integration](https://code.visualstudio.com/docs/terminal/shell-integration) to improve command detection",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm run test:extension",
+              "toolEdited": "npm run test:extension"
+            },
+            "terminalCommandOutput": {
+              "text": "(base) PS D:\\Projects\\Chat-Hindsight> npm run test:extension\n\n> chat-hindsight@0.0.0 test:extension\n> tsx packages/vscode-extension/test/runTests.ts\n\n✔ Validated version: 1.106.0\n✔ Found existing install in D:\\Projects\\Chat-Hindsight\\.vscode-test\\vscode-win32\n-x64-archive-1.106.0\nWarning: Unable to install GitHub.copilot. Continuing without it.\nWarning: Unable to install GitHub.copilot-chat. Continuing without it.\n\n[main 2025-11-17T17:48:33.338Z] update#setState disabled\n[main 2025-11-17T17:48:33.341Z] update#ctor - updates are disabled by the enviro\nnment\n[main 2025-11-17T17:48:33.393Z] Error: Error mutex already exists\n    at Tu.S (file:///D:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-ar\nchive-1.106.0/resources/app/out/main.js:128:18405)\nCreation of workbench contribution 'workbench.contrib.chatSetup' took 22ms.\nChatSessionStore: Migrating 0 chat sessions from storage service to file system\nStarted local extension host with pid 166956.\nStarted initializing default profile extensions in extensions installation folde\nr. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vscode-tests-9bc60f\n/extensions\nCompleted initializing default profile extensions in extensions installation fol\nder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vscode-tests-9bc6\n0f/extensions\nLoading development extension at d:\\Projects\\Chat-Hindsight\\packages\\vscode-exte\nnsion\n",
+              "truncated": false
+            }
+          },
+          "toolCallId": "5e5f23ca-813f-4992-828e-1e073f74600e"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "terminal_last_command"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Getting last terminal command",
+          "pastTenseMessage": "Got last terminal command",
+          "isComplete": true,
+          "toolCallId": "aaf9a9bb-3c3b-4f9e-8559-98fe79f05ea1"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm run test:extension",
+              "toolEdited": "npm run test:extension"
+            },
+            "terminalCommandOutput": {
+              "text": "(base) PS D:\\Projects\\Chat-Hindsight> npm run test:extension\n\n> chat-hindsight@0.0.0 test:extension\n> tsx packages/vscode-extension/test/runTests.ts\n\n✔ Validated version: 1.106.0\n✔ Found existing install in D:\\Projects\\Chat-Hindsight\\.vscode-test\\vscode-win32\n-x64-archive-1.106.0                                                            Warning: Unable to install GitHub.copilot. Continuing without it.\nWarning: Unable to install GitHub.copilot-chat. Continuing without it.\n\n[main 2025-11-17T17:48:33.338Z] update#setState disabled\n[main 2025-11-17T17:48:33.341Z] update#ctor - updates are disabled by the enviro\nnment                                                                           [main 2025-11-17T17:48:33.393Z] Error: Error mutex already exists\n    at Tu.S (file:///D:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-ar\nchive-1.106.0/resources/app/out/main.js:128:18405)                              Creation of workbench contribution 'workbench.contrib.chatSetup' took 22ms.\nChatSessionStore: Migrating 0 chat sessions from storage service to file system\nStarted local extension host with pid 166956.\nStarted initializing default profile extensions in extensions installation folde\nr. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vscode-tests-9bc60f/extensions                                                                     Completed initializing default profile extensions in extensions installation fol\nder. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vscode-tests-9bc60f/extensions                                                                   Loading development extension at d:\\Projects\\Chat-Hindsight\\packages\\vscode-exte\nnsion                                                                           MCP Registry configured: https://api.mcp.github.com\nSettings Sync: Account status changed from uninitialized to unavailable\nExtension host (LocalProcess pid: 166956) is unresponsive.\nUNRESPONSIVE extension host: starting to profile NOW\nClosing VS Code gracefully. Press Ctrl+C to force close.\nExit code:   SIGINT\nFailed to run VS Code extension tests: TestRunFailedError: Test run terminated w\nith signal SIGINT                                                                   at ChildProcess.onProcessClosed (D:\\Projects\\Chat-Hindsight\\node_modules\\@vs\ncode\\test-electron\\out\\runTest.js:110:24)                                           at ChildProcess.emit (node:events:518:28)\n    at ChildProcess._handle.onexit (node:internal/child_process:293:12) {       \n  code: undefined,\n  signal: 'SIGINT'\n}\n",
+              "truncated": false
+            }
+          },
+          "toolCallId": "5ae77982-0b0f-412b-867d-4ed8db1126f9"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "copilot_applyPatch"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Apply Patch\"",
+          "isComplete": true,
+          "toolCallId": "a887e75b-70d2-4913-a59b-88ac4a49baf0"
+        },
+        {},
+        {
+          "kind": "undoStop"
+        },
+        {
+          "kind": "codeblockUri"
+        },
+        {
+          "kind": "textEditGroup"
+        },
+        {},
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "thinking"
+        },
+        {
+          "kind": "prepareToolInvocation",
+          "toolName": "run_in_terminal"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Using \"Run in Terminal\"",
+          "isComplete": true,
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "cd d:\\Projects\\Chat-Hindsight; npm run test:extension",
+              "toolEdited": "npm run test:extension"
+            },
+            "terminalCommandOutput": {
+              "text": "<html><body><!--StartFragment--><pre><div style='color: #000000; background-color: #ffffff; font-family: Consolas, 'Courier New', monospace, monospace; font-size: 14px;'><div><span>> chat-hindsight@0.0.0 test:extension                                           </span></div><div><span>> tsx packages/vscode-extension/test/runTests.ts                                </span></div><div><span>                                                                                </span></div><div><span></span><span style='color: #4e9a06;'>✔</span><span> Validated version: 1.106.0                                                    </span></div><div><span></span><span style='color: #4e9a06;'>✔</span><span> Found existing install in D:\\Projects\\Chat-Hindsight\\.vscode-test\\vscode-win32</span></div><div><span>-x64-archive-1.106.0                                                            </span></div><div><span>Warning: Unable to install GitHub.copilot. Continuing without it.               </span></div><div><span>Warning: Unable to install GitHub.copilot-chat. Continuing without it.          </span></div><div><span>                                                                                </span></div><div><span>[main 2025-11-17T17:49:07.056Z] update#setState disabled                        </span></div><div><span>[main 2025-11-17T17:49:07.058Z] update#ctor - updates are disabled by the enviro</span></div><div><span>nment                                                                           </span></div><div><span>[main 2025-11-17T17:49:07.103Z] Error: Error mutex already exists               </span></div><div><span>    at Tu.S (file:///D:/Projects/Chat-Hindsight/.vscode-test/vscode-win32-x64-ar</span></div><div><span>chive-1.106.0/resources/app/out/main.js:128:18405)                              </span></div><div><span>ChatSessionStore: Migrating 0 chat sessions from storage service to file system </span></div><div><span>Started local extension host with pid 159244.                                   </span></div><div><span>Started initializing default profile extensions in extensions installation folde</span></div><div><span>r. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vscode-tests-qxXlsg</span></div><div><span>/extensions                                                                     </span></div><div><span>Completed initializing default profile extensions in extensions installation fol</span></div><div><span>der. file:///c%3A/Users/User/AppData/Local/Temp/chat-hindsight-vscode-tests-qxXl</span></div><div><span>sg/extensions                                                                   </span></div><div><span>Loading development extension at d:\\Projects\\Chat-Hindsight\\packages\\vscode-exte</span></div><div><span>nsion                                                                           </span></div><div><span>MCP Registry configured: https://api.mcp.github.com                             </span></div><div><span>Settings Sync: Account status changed from uninitialized to unavailable         </span></div><div><span>Extension host (LocalProcess pid: 159244) is unresponsive.                      </span></div><div><span>UNRESPONSIVE extension host: starting to profile NOW                            </span></div><div><span>[main 2025-11-17T18:03:39.551Z] Extension host with pid 159244 exited with code:</span></div><div><span> 0, signal: unknown.                                                            </span></div><div><span>Exit code:   1                                                                  </span></div><div><span>Failed to run VS Code extension tests: TestRunFailedError: Test run failed with </span></div><div><span>code 1                                                                          </span></div><div><span>    at ChildProcess.onProcessClosed </span><span style='color: #555753;'>(D:\\Projects\\Chat-Hindsight\\</span><span>node_modules\\</span><span style='text-decoration: underline;'>@vs</span></div><div><span>code</span><span>\\test-electron\\out\\runTest.js:110:24</span><span style='color: #555753;'>)</span><span>                                       </span></div><div><span></span><span style='color: #555753;'>    at ChildProcess.emit (node:events:518:28)</span><span>                                   </span></div><div><span></span><span style='color: #555753;'>    at ChildProcess._handle.onexit (node:internal/child_process:293:12)</span><span> {       </span></div><div><span>  code: </span><span style='color: #c4a000;'>1</span><span>,                                                                      </span></div><div><span>  signal: </span><span style='color: #555753;'>undefined</span><span>                                                             </span></div><div><span>}                                                                               </span></div></div></pre><!--EndFragment--></body></html>",
+              "truncated": false
+            }
+          },
+          "toolCallId": "61be6c7a-1b45-4d91-a307-8a7f54920439"
+        }
+      ],
+      "todoSnapshots": []
+    }
+  ],
+  "sessionId": "session-tsc-build-errors",
+  "creationDate": 1763340863235,
+  "lastMessageDate": 1763416207316,
+  "customTitle": "session-tsc-build-errors"
+}

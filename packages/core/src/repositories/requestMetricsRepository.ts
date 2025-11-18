@@ -1,4 +1,5 @@
 import type Database from 'better-sqlite3';
+import type { ClassifiedTerminalInvocation } from '../telemetry/requestMetricsRecorder.js';
 
 export interface RequestMetricRecord {
   id: string;
@@ -14,6 +15,11 @@ export interface RequestMetricRecord {
   todoSnapshotCount: number;
   createdAt: number;
   commandLines: string[];
+  failureReasons: string[];
+  terminalInvocations: ClassifiedTerminalInvocation[];
+  undoStopCount: number;
+  terminalFailureCount: number;
+  terminalSuccessCount: number;
 }
 
 export class RequestMetricsRepository {
@@ -44,6 +50,11 @@ interface RequestMetricRow {
   todo_snapshot_count: number;
   created_at: number;
   command_lines: string | null;
+  failure_reasons: string | null;
+  terminal_invocations: string | null;
+  undo_stop_count: number | null;
+  terminal_failure_count: number | null;
+  terminal_success_count: number | null;
 }
 
 function deserialize(row: RequestMetricRow): RequestMetricRecord {
@@ -61,5 +72,10 @@ function deserialize(row: RequestMetricRow): RequestMetricRecord {
     todoSnapshotCount: row.todo_snapshot_count,
     createdAt: row.created_at,
     commandLines: JSON.parse(row.command_lines ?? '[]'),
+    failureReasons: JSON.parse(row.failure_reasons ?? '[]'),
+    terminalInvocations: JSON.parse(row.terminal_invocations ?? '[]'),
+    undoStopCount: row.undo_stop_count ?? 0,
+    terminalFailureCount: row.terminal_failure_count ?? 0,
+    terminalSuccessCount: row.terminal_success_count ?? 0,
   } satisfies RequestMetricRecord;
 }
